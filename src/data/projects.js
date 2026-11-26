@@ -1,5 +1,24 @@
 export const projects = [
   {
+    id: 'expense-tracker',
+    title: 'Expense Tracker',
+    category: 'Personal finance',
+    type: 'Full-stack build',
+    discipline: 'fullstack',
+    description:
+      'A personal finance tracker for logging income and expenses, reviewing trends with interactive charts, and exporting transaction records to Excel.',
+    outcome:
+      'Brings income, spending insights, transaction management, and Excel exports together in one dashboard.',
+    role: 'Built the full-stack finance tracker across authentication, transaction management, dashboard visualizations, and data exports.',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
+    gradient: 'from-violet-500 via-purple-700 to-slate-950',
+    imageUrl: '/projects/expense-tracker.png',
+    repoUrl: 'https://github.com/HIM-coder001/expense-tracker',
+    liveUrl: 'https://expense-tracker-two-ochre-28.vercel.app/',
+    isPrivate: false,
+    comingSoon: false,
+  },
+  {
     id: 'portfolio-website',
     title: 'Portfolio Website',
     category: 'Personal portfolio',
