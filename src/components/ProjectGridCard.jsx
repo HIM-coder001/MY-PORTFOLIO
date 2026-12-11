@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { disciplineMeta } from '../data/projects.js';
 import SkillIcon from './SkillIcon.jsx';
 
@@ -64,6 +65,14 @@ export default function ProjectGridCard({ project }) {
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/60">
           {project.description}
         </p>
+
+        <Link
+          to={`/projects/${project.id}`}
+          className="group/case-study mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          Read case study
+          <ArrowIcon className="h-4 w-4 transition-transform group-hover/case-study:translate-x-1" />
+        </Link>
 
         <div
           className="mt-4 flex flex-wrap items-center gap-2"

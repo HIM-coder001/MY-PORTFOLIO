@@ -10,7 +10,7 @@ Live at: [josephmaina.dev](https://my-portfolio-delta-brown-80.vercel.app/) <!--
 
 - **Hero** — intro, availability status, resume link, and social links
 - **About** — background, focus areas, and graduation timeline
-- **Projects** — filterable project grid with screenshots, technology icons, and project links
+- **Projects** — filterable project grid with screenshots, individual case-study pages, and project links
 - **Services** — accordion listing of what I offer
 - **Process** — 4-step workflow from discovery to launch
 - **Skills** — animated marquee of tools and technologies
@@ -47,7 +47,7 @@ All personal content lives in two files:
 - `src/data/siteConfig.js` — name, title, bio, services, process steps, social links
 - `src/data/projects.js` — project entries (title, description, stack, image, links)
 
-To add a project, drop a screenshot in `public/projects/` and add an entry to `projects.js`.
+To add a project, drop a screenshot in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, role, outcome, stack, and links from that entry.
 
 ## Getting started
 

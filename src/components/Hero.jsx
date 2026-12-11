@@ -4,7 +4,7 @@ import RotatingRole from './RotatingRole.jsx';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-function ResumeIcon() {
+function DownloadIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -16,11 +16,9 @@ function ResumeIcon() {
       className="h-5 w-5"
       aria-hidden="true"
     >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <path d="M10 9H8" />
-      <path d="M16 13H8" />
-      <path d="M16 17H8" />
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M12 15V3" />
     </svg>
   );
 }
@@ -104,29 +102,21 @@ export default function Hero() {
         </p>
 
         <div className="mt-6 flex w-full flex-nowrap items-center justify-center gap-2 sm:mt-8 sm:w-auto sm:gap-4">
-          <Link
-            to="/"
-            state={{ scrollTo: 'contact' }}
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-dim sm:h-[52px] sm:px-8"
+          <button
+            type="button"
+            disabled
+            title="Your CV will be available here soon"
+            className="inline-flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full bg-primary/60 px-6 text-sm font-semibold text-white/80 sm:h-[52px] sm:px-8"
           >
-            Contact
-          </Link>
+            <DownloadIcon />
+            Download CV
+          </button>
           <Link
             to="/projects"
             className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
           >
             View work
           </Link>
-          <a
-            href={siteConfig.resumeUrl}
-            className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:w-[52px]"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open resume"
-            title="Resume"
-          >
-            <ResumeIcon />
-          </a>
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-3" aria-label="Social links">
