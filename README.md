@@ -2,15 +2,15 @@
 
 Personal portfolio site built with React, Vite, and Tailwind CSS v4.
 
-Live at: [josephmaina.dev](https://my-portfolio-delta-brown-80.vercel.app/) <!-- update with your actual domain when live -->
+Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel.app/)
 
 ---
 
 ## Sections
 
-- **Hero** — intro, availability status, resume link, and social links
-- **About** — background, focus areas, and graduation timeline
-- **Projects** — filterable project grid with screenshots, individual case-study pages, and project links
+- **Hero** — intro, availability status, CV link, and social links
+- **About** — background and focus areas
+- **Projects** — filterable project grid with screenshots, case-study pages, and project links
 - **Services** — accordion listing of what I offer
 - **Process** — 4-step workflow from discovery to launch
 - **Skills** — animated marquee of tools and technologies
@@ -22,7 +22,7 @@ Live at: [josephmaina.dev](https://my-portfolio-delta-brown-80.vercel.app/) <!--
 - Vite 8
 - Tailwind CSS v4
 - Framer Motion (3D tilt, scroll animations)
-- Lenis (smooth scroll)
+- Lenis (smooth scroll, disabled for reduced-motion users)
 - EmailJS (contact form)
 
 ## Project structure
@@ -34,11 +34,19 @@ src/
     siteConfig.js # all personal info, copy, and config
     projects.js   # project entries
     techStack.js  # skills marquee data
-  assets/         # hero image
+  hooks/
+    usePageMeta.js # per-route title and meta description
 public/
-  projects/       # project screenshots
-  resume.pdf
+  profile.jpg     # add your portrait here (see below)
+  resume.pdf      # add your CV here (see below)
+  og-image.png    # 1200x630 social share image
+  projects/       # project screenshots (WebP)
 ```
+
+## Adding your photo and CV
+
+1. Put your portrait at `public/profile.jpg` and set `photoUrl: '/profile.jpg'` in `src/data/siteConfig.js`. Until then, the site shows a "JM" initials avatar.
+2. Put your CV at `public/resume.pdf` and set `resumeUrl: '/resume.pdf'` in `src/data/siteConfig.js`. The hero "Download CV" button only appears when `resumeUrl` is set.
 
 ## Customization
 
@@ -47,7 +55,7 @@ All personal content lives in two files:
 - `src/data/siteConfig.js` — name, title, bio, services, process steps, social links
 - `src/data/projects.js` — project entries (title, description, stack, image, links)
 
-To add a project, drop a screenshot in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, role, outcome, stack, and links from that entry.
+To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, role, outcome, stack, and links from that entry.
 
 ## Getting started
 
@@ -62,4 +70,4 @@ npm run build   # production build to /dist
 
 ## Deployment
 
-Connect the repo to Vercel or Netlify. Set the build command to `npm run build` and publish directory to `dist`. No environment variables required unless you swap out the EmailJS keys in `ContactFooter.jsx`.
+Connect the repo to Vercel or Netlify. Set the build command to `npm run build` and publish directory to `dist`. EmailJS keys live in `ContactFooter.jsx`; restrict allowed origins in the EmailJS dashboard.
