@@ -15,7 +15,8 @@ export function scrollTo(id) {
     if (window.lenis) {
       window.lenis.scrollTo(el, { offset: -80 });
     } else {
-      el.scrollIntoView({ behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   }
 }

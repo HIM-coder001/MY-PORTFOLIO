@@ -38,7 +38,7 @@ export default function Process() {
     <section className="animate-on-scroll section-pad border-t border-border-muted bg-bg-secondary/40">
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 text-center sm:mb-14">
-          <p className="text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">4</p>
+          <p className="text-4xl font-bold text-primary-soft sm:text-5xl lg:text-6xl">4</p>
           <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl sm:text-3xl">Step process</h2>
           <p className="section-subtitle mx-auto mt-4">{siteConfig.processIntro}</p>
         </header>
@@ -49,10 +49,10 @@ export default function Process() {
               key={step.step}
               className="rounded-2xl border border-border bg-bg-card p-5 sm:p-6"
             >
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary-soft">
                 <StepIcon type={step.icon} />
               </div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary-soft">
                 {step.step}
               </p>
               <h3 className="mt-2 text-lg font-bold text-white">{step.title}</h3>

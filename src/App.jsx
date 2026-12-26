@@ -11,6 +11,10 @@ export default function App() {
   const location = useLocation();
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -69,7 +73,10 @@ export default function App() {
       if (target) {
         const el = document.getElementById(target);
         if (el && window.lenis) window.lenis.scrollTo(el, { offset: -80 });
-        else if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else if (el) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
       } else if (window.lenis) {
         window.lenis.scrollTo(0, { immediate: true });
       } else {
@@ -81,6 +88,9 @@ export default function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <div className="noise-overlay" aria-hidden="true" />
       <div className="relative z-0 flex min-h-svh flex-col items-center bg-bg text-white">
         <Navbar />

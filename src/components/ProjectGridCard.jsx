@@ -68,7 +68,7 @@ export default function ProjectGridCard({ project }) {
 
         <Link
           to={`/projects/${project.id}`}
-          className="group/case-study mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="group/case-study mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary-soft transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
         >
           Read case study
           <ArrowIcon className="h-4 w-4 transition-transform group-hover/case-study:translate-x-1" />

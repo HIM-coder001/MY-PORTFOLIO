@@ -67,7 +67,7 @@ export default function Services() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary-soft">
                       <ServiceIcon type={service.icon} />
                     </span>
                     <span className="min-w-0 break-words text-base font-semibold text-white sm:text-xl">
@@ -76,7 +76,7 @@ export default function Services() {
                   </div>
                   <span
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-lg font-light transition sm:h-8 sm:w-8 ${
-                      isOpen ? 'rotate-45 border-primary text-primary' : 'text-muted'
+                      isOpen ? 'rotate-45 border-primary text-primary-soft' : 'text-muted'
                     }`}
                     aria-hidden="true"
                   >
