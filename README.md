@@ -10,7 +10,7 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 
 - **Hero** — intro, availability status, CV link, and social links
 - **About** — background and focus areas
-- **Projects** — filterable project grid with screenshots, case-study pages, and project links
+- **Projects** — project grid with screenshots, detail pages, and project links
 - **Skills** — static grouped grid of tools and technologies
 - **How I work** — services offered and the 4-step workflow from discovery to launch
 - **Contact** — email form via EmailJS and direct social links
