@@ -11,9 +11,8 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 - **Hero** — intro, availability status, CV link, and social links
 - **About** — background and focus areas
 - **Projects** — filterable project grid with screenshots, case-study pages, and project links
-- **Services** — accordion listing of what I offer
-- **Process** — 4-step workflow from discovery to launch
-- **Skills** — animated marquee of tools and technologies
+- **Skills** — static grouped grid of tools and technologies
+- **How I work** — services offered and the 4-step workflow from discovery to launch
 - **Contact** — email form via EmailJS and direct social links
 
 ## Tech stack
@@ -22,7 +21,6 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 - Vite 8
 - Tailwind CSS v4
 - Framer Motion (3D tilt, scroll animations)
-- Lenis (smooth scroll, disabled for reduced-motion users)
 - EmailJS (contact form)
 
 ## Project structure
@@ -33,7 +31,7 @@ src/
   data/
     siteConfig.js # all personal info, copy, and config
     projects.js   # project entries
-    techStack.js  # skills marquee data
+    techStack.js  # skill groups for the Skills section
   hooks/
     usePageMeta.js # per-route title and meta description
 public/
