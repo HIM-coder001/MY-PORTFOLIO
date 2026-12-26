@@ -52,43 +52,25 @@ export const siteConfig = {
       title: 'Discover',
       description:
         'We talk through the problem, who the users are, and what success looks like before writing a single line of code.',
-      icon: 'discover',
     },
     {
       step: '02',
       title: 'Plan',
       description:
         'I map out the data model, pick the right stack, and sketch the key screens so there are no surprises mid-build.',
-      icon: 'plan',
     },
     {
       step: '03',
       title: 'Build',
       description:
         'I write clean, tested code in focused sprints and share progress so you can give feedback early.',
-      icon: 'build',
     },
     {
       step: '04',
       title: 'Launch',
       description:
         'I deploy, run final checks, and stay available after go-live to handle anything that comes up.',
-      icon: 'launch',
     },
-  ],
-  skills: [
-    'JavaScript',
-    'TypeScript',
-    'Node.js',
-    'Express',
-    'React',
-    'Tailwind CSS',
-    'Prisma',
-    'MySQL',
-    'MongoDB',
-    'HTML5',
-    'CSS3',
-    'Git',
   ],
   // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
   photoUrl: '',

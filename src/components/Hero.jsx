@@ -1,6 +1,5 @@
 import { siteConfig } from '../data/siteConfig.js';
 import Avatar from './Avatar.jsx';
-import RotatingRole from './RotatingRole.jsx';
 import { scrollTo } from './Navbar.jsx';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -83,7 +82,10 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <RotatingRole />
+        <h1 className="flex w-full flex-wrap items-baseline justify-center gap-x-2 text-center text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+          <span className="text-white">I&apos;m {siteConfig.name}, a</span>{' '}
+          <span className="text-accent-fullstack">full-stack developer</span>
+        </h1>
 
         <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/75 sm:mt-5 sm:text-sm">
           <span className="relative flex h-2.5 w-2.5">

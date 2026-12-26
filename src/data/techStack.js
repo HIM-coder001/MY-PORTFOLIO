@@ -1,6 +1,14 @@
-import { siteConfig } from './siteConfig.js';
-
-const midpoint = Math.ceil(siteConfig.skills.length / 2);
-
-export const techRowOne = siteConfig.skills.slice(0, midpoint);
-export const techRowTwo = siteConfig.skills.slice(midpoint);
+export const skillGroups = [
+  {
+    title: 'Backend',
+    items: ['Node.js', 'Express', 'Prisma', 'MySQL', 'MongoDB'],
+  },
+  {
+    title: 'Frontend',
+    items: ['React', 'Tailwind CSS', 'HTML5', 'CSS3'],
+  },
+  {
+    title: 'Languages & Tools',
+    items: ['JavaScript', 'TypeScript', 'Git'],
+  },
+];

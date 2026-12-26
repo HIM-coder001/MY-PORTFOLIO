@@ -21,6 +21,12 @@
     scroll-behavior: smooth;
   }
 
+  section[id],
+  footer[id],
+  main[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   body {
     @apply bg-bg font-sans text-white antialiased;
     margin: 0;
@@ -47,19 +53,6 @@
 
   .section-subtitle {
     @apply mt-3 max-w-xl text-sm leading-relaxed text-muted sm:mt-4 sm:text-base;
-  }
-
-  .marquee-mask {
-    mask-image: linear-gradient(to right,
-        transparent 0%,
-        black 10%,
-        black 90%,
-        transparent 100%);
-    -webkit-mask-image: linear-gradient(to right,
-        transparent 0%,
-        black 10%,
-        black 90%,
-        transparent 100%);
   }
 
   .skip-link {
@@ -218,44 +211,6 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary-dim);
-}
-
-@keyframes marquee-ltr {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes marquee-rtl {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track-ltr {
-  animation: marquee-ltr 40s linear infinite;
-}
-
-.marquee-track-rtl {
-  animation: marquee-rtl 44s linear infinite;
-}
-
-@media (max-width: 767px) {
-  .marquee-track-ltr {
-    animation-duration: 50s;
-  }
-
-  .marquee-track-rtl {
-    animation-duration: 54s;
-  }
 }
 
 /* Noise Overlay */

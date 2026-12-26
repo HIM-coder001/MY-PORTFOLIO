@@ -1,9 +1,8 @@
 import Hero from '../components/Hero.jsx';
 import About from '../components/About.jsx';
 import ProjectShowcase from '../components/ProjectShowcase.jsx';
-import Services from '../components/Services.jsx';
-import Process from '../components/Process.jsx';
 import Skills from '../components/Skills.jsx';
+import HowIWork from '../components/HowIWork.jsx';
 import ContactFooter from '../components/ContactFooter.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 
@@ -19,9 +18,8 @@ export default function HomePage() {
         <Hero />
         <About />
         <ProjectShowcase />
-        <Services />
-        <Process />
         <Skills />
+        <HowIWork />
       </main>
       <ContactFooter />
     </>
