@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { disciplineMeta, projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
+import usePageMeta from '../hooks/usePageMeta.js';
 
 function BackIcon() {
   return (
@@ -24,9 +25,14 @@ export default function ProjectDetailPage() {
   const { projectId } = useParams();
   const project = projects.find((item) => item.id === projectId);
 
+  usePageMeta(
+    project ? `${project.title} | Joseph Maina` : 'Project not found | Joseph Maina',
+    project ? project.description : 'Browse the portfolio projects by Joseph Maina.'
+  );
+
   if (!project) {
     return (
-      <main className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
+      <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
         <div className="mx-auto max-w-3xl">
           <p className="section-label">Project not found</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -47,7 +53,7 @@ export default function ProjectDetailPage() {
   const meta = disciplineMeta[project.discipline] ?? { label: 'Project', accent: 'fullstack' };
 
   return (
-    <main className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
+    <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
       <div className="mx-auto max-w-6xl">
         <Link
           to="/projects"
@@ -67,9 +73,6 @@ export default function ProjectDetailPage() {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-white/70 sm:text-lg">
-            {project.description}
-          </p>
         </header>
 
         {project.imageUrl && (
@@ -107,11 +110,6 @@ export default function ProjectDetailPage() {
                 {project.outcome}
               </p>
             </section>
-
-            <p className="text-sm leading-relaxed text-muted">
-              The detailed build story (key decisions, implementation steps, and challenges) is
-              something we can add as we document each project together.
-            </p>
           </div>
 
           <aside className="h-fit space-y-6 lg:sticky lg:top-28">

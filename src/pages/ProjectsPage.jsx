@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { projects, projectFilters } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
 import ProjectGridCard from '../components/ProjectGridCard.jsx';
+import usePageMeta from '../hooks/usePageMeta.js';
 
 function BackIcon() {
   return (
@@ -15,6 +16,11 @@ function BackIcon() {
 }
 
 export default function ProjectsPage() {
+  usePageMeta(
+    'Projects | Joseph Maina',
+    'Full-stack and frontend projects by Joseph Maina — React, Node.js, Express, and MongoDB builds with live demos and source code.'
+  );
+
   const [active, setActive] = useState('all');
 
   const counts = useMemo(() => {
@@ -34,7 +40,7 @@ export default function ProjectsPage() {
   const activeLabel = projectFilters.find((f) => f.id === active)?.label ?? 'All';
 
   return (
-    <main className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
+    <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
       <div className="mx-auto max-w-6xl">
         <Link
           to="/"
@@ -94,24 +100,18 @@ export default function ProjectsPage() {
           </motion.div>
         ) : (
           <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-6 py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-backend/15 text-accent-backend">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6" aria-hidden="true">
-                <rect x="4" y="5" width="16" height="4" rx="1.5" />
-                <rect x="4" y="15" width="16" height="4" rx="1.5" />
-              </svg>
-            </div>
-            <h2 className="mt-5 text-lg font-bold text-white">
-              No {activeLabel.toLowerCase()}-only projects yet
+            <h2 className="text-lg font-bold text-white">
+              No {activeLabel.toLowerCase()} projects yet
             </h2>
             <p className="mt-2 max-w-sm text-sm text-muted">
-              Most of my backend work lives inside full-stack systems. Explore those to see the APIs, data models, and access control I build.
+              Try another filter to see more of my work.
             </p>
             <button
               type="button"
-              onClick={() => setActive('fullstack')}
+              onClick={() => setActive('all')}
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dim"
             >
-              View full-stack projects
+              View all projects
             </button>
           </div>
         )}
