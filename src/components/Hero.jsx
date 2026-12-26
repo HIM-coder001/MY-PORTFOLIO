@@ -1,6 +1,7 @@
 import { siteConfig } from '../data/siteConfig.js';
-import heroImage from '../assets/hero.jpg';
+import Avatar from './Avatar.jsx';
 import RotatingRole from './RotatingRole.jsx';
+import { scrollTo } from './Navbar.jsx';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
@@ -78,12 +79,7 @@ export default function Hero() {
             onMouseLeave={handleMouseLeave}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
-            <img
-              src={heroImage}
-              alt={`${siteConfig.name} profile`}
-              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-              loading="eager"
-            />
+            <Avatar />
           </motion.div>
         </div>
 
@@ -101,22 +97,36 @@ export default function Hero() {
           {siteConfig.heroDescription}
         </p>
 
-        <div className="mt-6 flex w-full flex-nowrap items-center justify-center gap-2 sm:mt-8 sm:w-auto sm:gap-4">
-          <button
-            type="button"
-            disabled
-            title="Your CV will be available here soon"
-            className="inline-flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full bg-primary/60 px-6 text-sm font-semibold text-white/80 sm:h-[52px] sm:px-8"
-          >
-            <DownloadIcon />
-            Download CV
-          </button>
+        <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-8 sm:w-auto sm:gap-4">
+          {siteConfig.resumeUrl && (
+            <a
+              href={siteConfig.resumeUrl}
+              download
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-primary-dim sm:h-[52px] sm:px-8"
+            >
+              <DownloadIcon />
+              Download CV
+            </a>
+          )}
           <Link
             to="/projects"
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
+            className={`inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-white transition-all sm:h-[52px] sm:px-8 ${
+              siteConfig.resumeUrl
+                ? 'border border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'
+                : 'bg-primary hover:bg-primary-dim'
+            }`}
           >
             View work
           </Link>
+          {!siteConfig.resumeUrl && (
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
+            >
+              Contact me
+            </button>
+          )}
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-3" aria-label="Social links">

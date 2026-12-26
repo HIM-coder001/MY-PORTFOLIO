@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { siteConfig } from '../data/siteConfig.js';
-import heroImage from '../assets/hero.jpg';
+import Avatar from './Avatar.jsx';
 
 
 const EMAILJS_SERVICE_ID = 'service_t0avuq8';
@@ -210,19 +210,21 @@ export default function ContactFooter() {
                 {buttonContent()}
               </button>
 
-              {sendStatus === 'error' && (
-                <p className="text-sm text-red-400">
-                  {!formData.name || !formData.email || !formData.message
-                    ? 'Please fill out all fields before sending.'
-                    : 'Something went wrong. Please try again or email me directly.'}
-                </p>
-              )}
+              <div role="status" aria-live="polite">
+                {sendStatus === 'error' && (
+                  <p className="text-sm text-red-400">
+                    {!formData.name || !formData.email || !formData.message
+                      ? 'Please fill out all fields before sending.'
+                      : 'Something went wrong. Please try again or email me directly.'}
+                  </p>
+                )}
 
-              {sendStatus === 'sent' && (
-                <p className="text-sm text-green-400">
-                  Message received! I'll get back to you soon.
-                </p>
-              )}
+                {sendStatus === 'sent' && (
+                  <p className="text-sm text-green-400">
+                    Message received! I'll get back to you soon.
+                  </p>
+                )}
+              </div>
             </form>
 
             <div className="mt-10">
@@ -244,7 +246,7 @@ export default function ContactFooter() {
               </div>
               <a
                 href={`mailto:${siteConfig.email}?subject=Portfolio%20inquiry`}
-                className="mt-4 inline-flex text-sm text-primary-dim underline-offset-4 hover:underline"
+                className="mt-4 inline-flex text-sm text-primary-soft underline-offset-4 hover:underline"
               >
                 Email me directly
               </a>
@@ -252,11 +254,9 @@ export default function ContactFooter() {
           </div>
 
           <aside className="flex flex-col items-center rounded-2xl border border-border bg-bg-card p-6 text-center sm:p-8 lg:sticky lg:top-28 lg:self-start">
-            <img
-              src={heroImage}
-              alt={siteConfig.name}
-              className="h-28 w-28 rounded-full object-cover ring-2 ring-primary/30"
-            />
+            <span className="inline-flex h-28 w-28 overflow-hidden rounded-full ring-2 ring-primary/30">
+              <Avatar />
+            </span>
             <p className="mt-6 text-xl font-bold text-white">{siteConfig.name}</p>
             <p className="text-muted">{siteConfig.title}</p>
             <p className="mt-2 text-sm text-muted">{siteConfig.location}</p>

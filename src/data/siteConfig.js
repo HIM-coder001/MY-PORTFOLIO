@@ -3,9 +3,9 @@ export const siteConfig = {
   title: 'Software Developer',
   location: 'Eldoret, Kenya',
   heroDescription:
-    'While my day-to-day focus is deep in backend architectures, databases, and APIs, I build full-stack web applications from the ground up-stitching clean server logic to responsive user interfaces.',
+    'I focus on backend architecture, databases, and APIs, and I build full-stack web applications from the ground up — connecting clean server logic with responsive user interfaces.',
   aboutIntro:
-    'I’m a software engineer who loves figuring out how complex systems fit together under the hood. While I work across the full stack building clean, responsive frontends when a project needs them my real comfort zone is deep in the backend.\n\nWhether I’m designing multi-table relational database schemas, engineering REST APIs, or wiring up third-party payment integrations like M-Pesa, I focus on building software that is predictable, secure, and easy to maintain. I treat backend development like building a solid engine: if the architecture, data models, and error handling are handled correctly, everything on top runs effortlessly.',
+    'I’m a software engineer who loves figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing multi-table relational database schemas, engineering REST APIs, or wiring up third-party payment integrations like M-Pesa, I focus on building software that is predictable, secure, and easy to maintain. I treat backend development like building a solid engine: if the architecture, data models, and error handling are done right, everything on top runs effortlessly.',
   servicesIntro: "Let's build something useful, together",
   processIntro:
     'A simple, collaborative workflow that turns ideas into working software.',
@@ -90,26 +90,17 @@ export const siteConfig = {
     'CSS3',
     'Git',
   ],
-  yearsExperience: 0,
-  contactFormEndpoint: '',
-  resumeUrl: '/resume.pdf',
+  // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
+  photoUrl: '',
+  // Set to '/resume.pdf' once the CV is in /public.
+  resumeUrl: '',
   githubUrl: 'https://github.com/HIM-coder001',
   linkedinUrl: 'https://www.linkedin.com/in/joseph-maina-dev',
   email: 'josekamaemaina2005@gmail.com',
   calUrl: 'https://cal.com/him-4j6zcd/30min',
-  calLink: 'him-4j6zcd/30min',
-  calNamespace: 'schedule-call',
   socialLinks: [
     { label: 'Email', href: 'mailto:josekamaemaina2005@gmail.com', icon: 'email' },
     { label: 'GitHub', href: 'https://github.com/HIM-coder001', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joseph-maina-dev', icon: 'linkedin' },
   ],
 };
-
-export function getMailtoUrl(email = siteConfig.email) {
-  return `mailto:${email}`;
-}
-
-export function getGmailComposeUrl(email = siteConfig.email) {
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
-}
