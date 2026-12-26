@@ -105,7 +105,7 @@ export default function ProjectDetailPage() {
                 rel="noopener noreferrer"
                 className="btn-outline gap-2"
               >
-                View source
+                Code
                 <ArrowIcon />
               </a>
             )}
@@ -175,7 +175,7 @@ export default function ProjectDetailPage() {
                     rel="noopener noreferrer"
                     className="btn-outline w-full gap-2"
                   >
-                    View source
+                    Code
                     <ArrowIcon />
                   </a>
                 )}
