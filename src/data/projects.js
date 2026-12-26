@@ -1,5 +1,22 @@
 export const projects = [
   {
+    id: 'edulink',
+    title: 'Edu Link',
+    category: 'School management system',
+    type: 'Full-stack build',
+    discipline: 'fullstack',
+    description:
+      'A multi-school CBC platform connecting admins, teachers, parents, and students with learner records, assessments, report cards, fees, and timetables in one place.',
+    highlight: 'CBC assessments & M-Pesa fees',
+    outcome:
+      'Runs day-to-day school operations for admins, teachers, parents, and students — from attendance and CBC assessments to report cards, NEMIS exports, fees, and timetable publishing.',
+    role: 'Full-stack build across the React client and a versioned Express API: multi-school data model with Prisma and MySQL, JWT role-based access for four roles, CBC assessments and report cards, M-Pesa fee payments, and a conflict-aware timetable generator.',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Prisma'],
+    imageUrl: '/projects/edulink.webp',
+    repoUrl: 'https://github.com/HIM-coder001/CBC-BASED-SCHOOL-MANAGEMENT-SYSTEM',
+    liveUrl: 'https://edulink-tan.vercel.app/',
+  },
+  {
     id: 'imagify',
     title: 'Imagify',
     category: 'AI image generation',
