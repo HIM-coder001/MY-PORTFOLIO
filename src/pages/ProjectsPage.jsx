@@ -1,7 +1,5 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { projects, projectFilters } from '../data/projects.js';
+import { projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
 import ProjectGridCard from '../components/ProjectGridCard.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
@@ -21,24 +19,6 @@ export default function ProjectsPage() {
     'Full-stack and frontend projects by Joseph Maina — React, Node.js, Express, and MongoDB builds with live demos and source code.'
   );
 
-  const [active, setActive] = useState('all');
-
-  const counts = useMemo(() => {
-    const result = { all: projects.length };
-    for (const filter of projectFilters) {
-      if (filter.id === 'all') continue;
-      result[filter.id] = projects.filter((p) => p.discipline === filter.id).length;
-    }
-    return result;
-  }, []);
-
-  const filtered = useMemo(
-    () => (active === 'all' ? projects : projects.filter((p) => p.discipline === active)),
-    [active]
-  );
-
-  const activeLabel = projectFilters.find((f) => f.id === active)?.label ?? 'All';
-
   return (
     <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
       <div className="mx-auto max-w-6xl">
@@ -53,68 +33,19 @@ export default function ProjectsPage() {
         <header className="mt-6 max-w-2xl">
           <p className="section-label">Portfolio</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            All Projects
+            Projects
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-            {siteConfig.projectsIntro} Filter by the kind of work you want to see.
+            {siteConfig.projectsIntro}
           </p>
         </header>
 
-        {/* Filter tabs */}
-        <div
-          className="mt-8 flex flex-wrap gap-2 sm:gap-3"
-          role="group"
-          aria-label="Filter projects by discipline"
-        >
-          {projectFilters.map((filter) => {
-            const isActive = active === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                onClick={() => setActive(filter.id)}
-                aria-pressed={isActive}
-                className={`filter-tab filter-${filter.id} ${isActive ? 'is-active' : ''}`}
-              >
-                <span className="filter-dot" aria-hidden="true" />
-                {filter.label}
-                <span className="filter-count">{counts[filter.id] ?? 0}</span>
-              </button>
-            );
-          })}
+        <h2 className="sr-only">Project list</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectGridCard key={project.id} project={project} />
+          ))}
         </div>
-
-        <p className="mt-6 text-sm text-muted" aria-live="polite">
-          Showing <span className="font-semibold text-white">{filtered.length}</span>{' '}
-          {active === 'all' ? 'projects' : `${activeLabel.toLowerCase()} projects`}
-        </p>
-
-        {/* Results */}
-        {filtered.length > 0 ? (
-          <motion.div layout className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project) => (
-                <ProjectGridCard key={project.id} project={project} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-6 py-16 text-center">
-            <h2 className="text-lg font-bold text-white">
-              No {activeLabel.toLowerCase()} projects yet
-            </h2>
-            <p className="mt-2 max-w-sm text-sm text-muted">
-              Try another filter to see more of my work.
-            </p>
-            <button
-              type="button"
-              onClick={() => setActive('all')}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dim"
-            >
-              View all projects
-            </button>
-          </div>
-        )}
 
         {/* Slim footer */}
         <footer className="mt-20 flex flex-col items-center gap-4 border-t border-border-muted pt-8 text-center sm:flex-row sm:justify-between sm:text-left">

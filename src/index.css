@@ -148,44 +148,6 @@
   .disc-frontend { --chip-color: var(--color-accent-frontend); }
   .disc-backend { --chip-color: var(--color-accent-backend); }
   .disc-fullstack { --chip-color: var(--color-accent-fullstack); }
-
-  .filter-tab {
-    @apply inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-muted transition;
-    --tab-accent: #ffffff;
-  }
-
-  .filter-tab:hover {
-    @apply border-white/25 text-white;
-  }
-
-  .filter-tab .filter-dot {
-    @apply h-2 w-2 rounded-full;
-    background: var(--tab-accent);
-  }
-
-  .filter-tab .filter-count {
-    @apply rounded-full bg-white/10 px-1.5 text-[11px] font-bold text-white/70;
-  }
-
-  .filter-tab.is-active {
-    background: var(--tab-accent);
-    border-color: transparent;
-    color: #0a0a0a;
-  }
-
-  .filter-tab.is-active .filter-dot {
-    background: rgba(0, 0, 0, 0.55);
-  }
-
-  .filter-tab.is-active .filter-count {
-    background: rgba(0, 0, 0, 0.18);
-    color: #0a0a0a;
-  }
-
-  .filter-all { --tab-accent: #ffffff; }
-  .filter-frontend { --tab-accent: var(--color-accent-frontend); }
-  .filter-backend { --tab-accent: var(--color-accent-backend); }
-  .filter-fullstack { --tab-accent: var(--color-accent-fullstack); }
 }
 
 /* Custom scrollbar drawn in the site's palette */

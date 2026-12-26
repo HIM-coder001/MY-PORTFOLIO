@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { disciplineMeta } from '../data/projects.js';
-import SkillIcon from './SkillIcon.jsx';
 
 function ArrowIcon({ className = 'h-4 w-4' }) {
   return (
@@ -30,7 +29,7 @@ export default function ProjectGridCard({ project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.35, ease: [0.2, 0.65, 0.3, 0.9] }}
-      className="project-grid-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card"
+      className="project-grid-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/[0.03]">
         {project.imageUrl ? (
@@ -59,77 +58,64 @@ export default function ProjectGridCard({ project }) {
         </div>
 
         <h3 className="mt-2 text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
-          {project.title}
+          <Link
+            to={`/projects/${project.id}`}
+            className="rounded-sm after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+          >
+            {project.title}
+          </Link>
         </h3>
+
+        <p className="mt-2 text-xs font-medium text-primary-soft">{project.highlight}</p>
 
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/60">
           {project.description}
         </p>
 
-        <Link
-          to={`/projects/${project.id}`}
-          className="group/case-study mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary-soft transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
-        >
-          Read case study
-          <ArrowIcon className="h-4 w-4 transition-transform group-hover/case-study:translate-x-1" />
-        </Link>
-
-        <div
-          className="mt-4 flex flex-wrap items-center gap-2"
-          role="list"
-          aria-label={`Technology stack for ${project.title}`}
-        >
-          {project.stack.map((item) =>
-            item === 'TMDB API' ? (
-              <span
+        <div className="mt-auto pt-4">
+          <ul
+            className="flex flex-wrap gap-1.5"
+            aria-label={`Technology stack for ${project.title}`}
+          >
+            {project.stack.map((item) => (
+              <li
                 key={item}
-                className="inline-flex h-10 items-center rounded-xl border border-white/5 bg-white/[0.04] px-3 text-xs font-medium text-white/80"
-                role="listitem"
+                className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80"
               >
                 {item}
-              </span>
-            ) : (
-              <span
-                key={item}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/5 bg-white/[0.04]"
-                role="listitem"
-                aria-label={item}
-                title={item}
-              >
-                <SkillIcon skill={item} />
-              </span>
-            )
-          )}
-        </div>
+              </li>
+            ))}
+          </ul>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/5 pt-4">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/btn inline-flex h-9 items-center gap-2 rounded-full bg-primary py-1 pl-4 pr-1 text-xs font-semibold text-white transition hover:bg-primary-dim"
-            >
-              Live Demo
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-bg text-white transition duration-300 group-hover/btn:rotate-[-45deg]">
-                <ArrowIcon />
-              </span>
-            </a>
-          )}
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/code inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
-            >
-              <GithubIcon className="h-5 w-5 shrink-0 text-white transition-transform duration-300 group-hover/code:-rotate-12" />
-              Code
-            </a>
-          )}
-          {!project.liveUrl && !project.repoUrl && (
-            <span className="text-xs text-white/40">Links coming soon</span>
-          )}
+          <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-white/5 pt-4">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn inline-flex h-9 items-center gap-2 rounded-full bg-primary py-1 pl-4 pr-1 text-xs font-semibold text-white transition hover:bg-primary-dim"
+              >
+                Live demo
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-bg text-white transition duration-300 group-hover/btn:rotate-[-45deg]">
+                  <ArrowIcon className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/code inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+              >
+                <GithubIcon className="h-4 w-4 shrink-0 text-white transition-transform duration-300 group-hover/code:-rotate-12" />
+                Code
+              </a>
+            )}
+            {!project.liveUrl && !project.repoUrl && (
+              <span className="text-xs text-white/40">Links coming soon</span>
+            )}
+          </div>
         </div>
       </div>
     </motion.article>
