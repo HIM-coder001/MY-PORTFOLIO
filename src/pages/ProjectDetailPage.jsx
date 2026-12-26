@@ -85,6 +85,33 @@ export default function ProjectDetailPage() {
           </div>
         )}
 
+        {(project.liveUrl || project.repoUrl) && (
+          <div className="mt-6 flex flex-wrap gap-3 lg:hidden">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary gap-2"
+              >
+                Live demo
+                <ArrowIcon />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline gap-2"
+              >
+                View source
+                <ArrowIcon />
+              </a>
+            )}
+          </div>
+        )}
+
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div className="space-y-8">
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
@@ -127,7 +154,7 @@ export default function ProjectDetailPage() {
               </ul>
             </section>
 
-            <section className="rounded-2xl border border-white/10 bg-bg-card p-6">
+            <section className="hidden rounded-2xl border border-white/10 bg-bg-card p-6 lg:block">
               <h2 className="text-sm font-bold uppercase tracking-wider text-white">Explore</h2>
               <div className="mt-4 flex flex-col gap-3">
                 {project.liveUrl && (
