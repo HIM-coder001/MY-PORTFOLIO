@@ -1,24 +1,20 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { siteConfig } from '../data/siteConfig.js';
 
 const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Services' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export function scrollTo(id) {
   const el = document.getElementById(id);
-  if (el) {
-    if (window.lenis) {
-      window.lenis.scrollTo(el, { offset: -80 });
-    } else {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
-  }
+  if (!el) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 function HomeIcon() {
@@ -44,21 +40,21 @@ function HomeIcon() {
 
 export default function Navbar() {
   const [activeId, setActiveId] = useState('hero');
-  const navigate = useNavigate();
   const location = useLocation();
   const onHome = location.pathname === '/';
+  const onProjects = location.pathname.startsWith('/projects');
 
   useEffect(() => {
     if (!onHome) {
-      setActiveId(location.pathname === '/projects' ? 'projects' : '');
+      setActiveId(onProjects ? 'projects' : '');
       return undefined;
     }
 
     const sectionIds = ['hero', ...navLinks.map((l) => l.id)];
 
-    function updateActiveSection(scrollPosition = window.scrollY) {
+    function updateActiveSection() {
       const threshold = window.innerHeight * 0.3;
-      const currentPosition = scrollPosition + threshold;
+      const currentPosition = window.scrollY + threshold;
       let current = sectionIds[0];
 
       for (const id of sectionIds) {
@@ -70,47 +66,39 @@ export default function Navbar() {
       setActiveId((prev) => (prev === current ? prev : current));
     }
 
-    function subscribeToLenis() {
-      if (window.lenis) {
-        const handleLenisScroll = ({ scroll }) => updateActiveSection(scroll);
-        window.lenis.on('scroll', handleLenisScroll);
-        updateActiveSection(window.lenis.scroll);
-        return () => window.lenis?.off('scroll', handleLenisScroll);
-      }
-
-      const handleScroll = () => updateActiveSection();
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
-
-    let unsubscribe = subscribeToLenis();
-    const handleLenisReady = () => {
-      unsubscribe();
-      unsubscribe = subscribeToLenis();
-    };
-
-    window.addEventListener('portfolio:lenis-ready', handleLenisReady);
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
     updateActiveSection();
 
     return () => {
-      unsubscribe();
-      window.removeEventListener('portfolio:lenis-ready', handleLenisReady);
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
     };
-  }, [onHome, location.pathname]);
+  }, [onHome, onProjects, location.pathname]);
 
-  function goHome() {
-    if (onHome) scrollTo('hero');
-    else navigate('/', { state: { scrollTo: 'hero' } });
-  }
+  function handleLinkClick(event, to, sectionId) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
 
-  function goToSection(id) {
-    if (onHome) scrollTo(id);
-    else navigate('/', { state: { scrollTo: id } });
-  }
+    if (sectionId && onHome) {
+      event.preventDefault();
+      scrollTo(sectionId);
+      window.history.replaceState(null, '', `/#${sectionId}`);
+      return;
+    }
 
-  function handleNavClick(id) {
-    if (id === 'projects') navigate('/projects');
-    else goToSection(id);
+    if (to === '/' && onHome) {
+      event.preventDefault();
+      scrollTo('hero');
+      window.history.replaceState(null, '', '/');
+      return;
+    }
+
+    if (to === '/projects' && location.pathname === '/projects') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   return (
@@ -121,10 +109,9 @@ export default function Navbar() {
         aria-label="Main navigation"
       >
         <div className="flex w-full items-center justify-between sm:w-auto sm:justify-center">
-          {/* Home button */}
-          <button
-            type="button"
-            onClick={goHome}
+          <Link
+            to="/"
+            onClick={(event) => handleLinkClick(event, '/')}
             className={`relative flex shrink-0 items-center justify-center rounded-full px-3 py-2.5 transition-colors duration-300 max-[359px]:px-1 sm:px-4 sm:py-3 ${
               activeId === 'hero' ? 'text-gray-900' : 'text-white hover:text-gray-300'
             }`}
@@ -141,14 +128,15 @@ export default function Navbar() {
               />
             )}
             <HomeIcon />
-          </button>
+          </Link>
 
-          {/* Nav links */}
           {navLinks.map((link) => (
-            <button
+            <Link
               key={link.id}
-              type="button"
-              onClick={() => handleNavClick(link.id)}
+              to={link.id === 'projects' ? '/projects' : `/#${link.id}`}
+              onClick={(event) =>
+                handleLinkClick(event, link.id === 'projects' ? '/projects' : '/', link.id === 'projects' ? undefined : link.id)
+              }
               className={`relative flex shrink-0 items-center justify-center rounded-full px-3 py-2.5 text-xs font-medium transition-colors duration-300 max-[359px]:px-1 sm:px-4 sm:py-3 sm:text-sm ${
                 activeId === link.id ? 'text-gray-900' : 'text-white hover:text-gray-300'
               }`}
@@ -164,8 +152,18 @@ export default function Navbar() {
                 />
               )}
               <span className="relative z-10">{link.label}</span>
-            </button>
+            </Link>
           ))}
+
+          {siteConfig.resumeUrl && (
+            <a
+              href={siteConfig.resumeUrl}
+              download
+              className="relative ml-1 inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-dim sm:px-4 sm:py-2.5 sm:text-sm"
+            >
+              Resume
+            </a>
+          )}
         </div>
       </nav>
     </header>

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
 import Navbar from './components/Navbar.jsx';
 import ScheduleButton from './components/ScheduleButton.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -9,40 +8,6 @@ import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 
 export default function App() {
   const location = useLocation();
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
-    });
-
-    window.lenis = lenis;
-    window.dispatchEvent(new Event('portfolio:lenis-ready'));
-
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.lenis = null;
-      lenis.destroy();
-    };
-  }, []);
 
   // Reveal-on-scroll for whichever route is mounted.
   useEffect(() => {
@@ -66,25 +31,18 @@ export default function App() {
   }, [location.pathname]);
 
   // Scroll management on route change: land below the fixed navbar, or jump to a
-  // requested section when arriving from another route.
+  // requested section (from route state or the URL hash) when arriving from another route.
   useEffect(() => {
-    const target = location.state?.scrollTo;
-    const rafId = requestAnimationFrame(() => {
-      if (target) {
-        const el = document.getElementById(target);
-        if (el && window.lenis) window.lenis.scrollTo(el, { offset: -80 });
-        else if (el) {
-          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-        }
-      } else if (window.lenis) {
-        window.lenis.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo(0, 0);
-      }
-    });
-    return () => cancelAnimationFrame(rafId);
-  }, [location.pathname, location.state]);
+    const target = location.state?.scrollTo ?? location.hash.replace('#', '');
+    if (target) {
+      const el = document.getElementById(target);
+      if (!el) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.state, location.hash]);
 
   return (
     <>
