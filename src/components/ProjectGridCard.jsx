@@ -40,7 +40,7 @@ export default function ProjectGridCard({ project }) {
             decoding="async"
             className={
               project.id === 'edulink'
-                ? 'h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]'
+                ? 'h-full w-full scale-[1.12] object-cover object-center transition-transform duration-500 group-hover:scale-[1.16]'
                 : 'h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
             }
           />

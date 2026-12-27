@@ -82,7 +82,7 @@ export default function ProjectDetailPage() {
               alt={`${project.title} screenshot`}
               className={
                 project.id === 'edulink'
-                  ? 'aspect-[16/10] w-full object-contain object-center'
+                  ? 'aspect-[16/10] w-full scale-[1.06] object-cover object-center'
                   : 'aspect-[16/9] w-full object-cover object-top'
               }
             />
