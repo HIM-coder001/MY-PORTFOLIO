@@ -38,18 +38,14 @@ export default function ProjectGridCard({ project }) {
             alt={`${project.title} screenshot`}
             loading="lazy"
             decoding="async"
-            className={
-              project.id === 'edulink'
-                ? 'h-full w-full scale-[1.12] object-cover object-center transition-transform duration-500 group-hover:scale-[1.16]'
-                : 'h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
-            }
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
             <span className="text-sm text-white/25">No screenshot yet</span>
           </div>
         )}
-        <span className={`disc-chip disc-${meta.accent} absolute left-3 top-3`}>
+        <span className={`disc-chip disc-${meta.accent} absolute bottom-3 left-3`}>
           {meta.label}
         </span>
       </div>

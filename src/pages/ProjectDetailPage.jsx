@@ -80,11 +80,7 @@ export default function ProjectDetailPage() {
             <img
               src={project.imageUrl}
               alt={`${project.title} screenshot`}
-              className={
-                project.id === 'edulink'
-                  ? 'aspect-[16/10] w-full scale-[1.06] object-cover object-center'
-                  : 'aspect-[16/9] w-full object-cover object-top'
-              }
+              className="aspect-[16/9] w-full object-cover object-top"
             />
           </div>
         )}
