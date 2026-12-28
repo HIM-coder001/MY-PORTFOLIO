@@ -13,6 +13,7 @@ export const projects = [
     role: 'Full-stack build across the React client and a versioned Express API: multi-school data model with Prisma and MySQL, JWT role-based access for four roles, CBC assessments and report cards, M-Pesa fee payments, and a conflict-aware timetable generator.',
     stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Prisma'],
     imageUrl: '/projects/edulink.webp',
+    imagePosition: 'top',
     repoUrl: 'https://github.com/HIM-coder001/CBC-BASED-SCHOOL-MANAGEMENT-SYSTEM',
     liveUrl: 'https://edulink-tan.vercel.app/',
   },

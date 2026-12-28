@@ -80,7 +80,9 @@ export default function ProjectDetailPage() {
             <img
               src={project.imageUrl}
               alt={`${project.title} screenshot`}
-              className="aspect-[16/9] w-full object-cover object-top"
+              className={`aspect-[16/9] w-full object-cover ${
+                project.imagePosition === 'top' ? 'object-top' : 'object-[50%_0%]'
+              }`}
             />
           </div>
         )}
