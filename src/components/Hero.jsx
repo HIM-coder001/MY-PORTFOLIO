@@ -146,7 +146,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0 lg:max-w-none">
+        <div className="order-first mx-auto w-full max-w-xs sm:max-w-sm lg:order-none lg:mx-0 lg:max-w-none">
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-2xl">
             <div className="aspect-square w-full">
               <Avatar />
