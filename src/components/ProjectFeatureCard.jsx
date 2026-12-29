@@ -77,19 +77,9 @@ export default function ProjectFeatureCard({ project }) {
           {project.description}
         </p>
 
-        <ul
-          className="mt-5 flex flex-wrap gap-1.5"
-          aria-label={`Technology stack for ${project.title}`}
-        >
-          {project.stack.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-5 text-xs leading-relaxed text-muted sm:text-sm">
+          {project.stack.join(' · ')}
+        </p>
 
         <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 pt-6">
           {project.liveUrl && (
