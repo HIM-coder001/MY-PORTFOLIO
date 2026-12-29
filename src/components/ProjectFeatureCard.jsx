@@ -10,6 +10,15 @@ function ArrowIcon({ className = 'h-4 w-4' }) {
   );
 }
 
+function ArrowRightIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
 function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -43,20 +52,24 @@ export default function ProjectFeatureCard({ project }) {
       </div>
 
       <div className="flex flex-col p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span>{project.category}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.type}</span>
-        </div>
+        <p className="text-xs text-muted">{project.category}</p>
 
-        <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-          <Link
-            to={`/projects/${project.id}`}
-            className="rounded-sm transition-colors group-hover:text-primary-soft after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+        <div className="mt-3 flex items-start justify-between gap-4">
+          <h3 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+            <Link
+              to={`/projects/${project.id}`}
+              className="rounded-sm transition-colors group-hover:text-primary-soft after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <span
+            aria-hidden="true"
+            className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/70 transition duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white"
           >
-            {project.title}
-          </Link>
-        </h3>
+            <ArrowRightIcon className="h-4 w-4" />
+          </span>
+        </div>
 
         <p className="mt-2 text-sm font-medium text-primary-soft">{project.highlight}</p>
 
@@ -84,10 +97,10 @@ export default function ProjectFeatureCard({ project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex h-9 items-center gap-2 rounded-full bg-primary py-1 pl-4 pr-1 text-xs font-semibold text-white transition hover:bg-primary-dim"
+              className="group/btn inline-flex h-10 items-center gap-2 rounded-full bg-primary py-1 pl-4 pr-1 text-xs font-semibold text-white transition hover:bg-primary-dim"
             >
               Live demo
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-bg text-white transition duration-300 group-hover/btn:rotate-[-45deg]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bg text-white transition duration-300 group-hover/btn:rotate-[-45deg]">
                 <ArrowIcon className="h-3.5 w-3.5" />
               </span>
             </a>
@@ -97,7 +110,7 @@ export default function ProjectFeatureCard({ project }) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/code inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+              className="group/code inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
             >
               <GithubIcon className="h-4 w-4 shrink-0 text-white transition-transform duration-300 group-hover/code:-rotate-12" />
               Code

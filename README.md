@@ -1,4 +1,4 @@
-# Joseph Maina — Portfolio
+# Joseph Maina Portfolio
 
 Personal portfolio site built with React, Vite, and Tailwind CSS v4.
 
@@ -8,19 +8,19 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 
 ## Sections
 
-- **Hero** — intro, availability status, CV link, and social links
-- **About** — background and focus areas
-- **Projects** — project grid with screenshots, detail pages, and project links
-- **Skills** — static grouped grid of tools and technologies
-- **How I work** — services offered and the 4-step workflow from discovery to launch
-- **Contact** — email form via EmailJS and direct social links
+- **Hero**: split layout with portrait, availability pill, CTAs, and recent work links
+- **About**: background, focus areas, and quick facts
+- **Projects**: feature card plus grid with screenshots, case-study pages, and live/code links
+- **Skills**: static grouped grid of tools and technologies
+- **How I work**: services offered and the 4-step workflow from discovery to launch
+- **Contact**: email form via EmailJS and direct social links
 
 ## Tech stack
 
 - React 19
 - Vite 8
 - Tailwind CSS v4
-- Framer Motion (3D tilt, scroll animations)
+- Framer Motion (active nav pill animation)
 - EmailJS (contact form)
 
 ## Project structure
@@ -50,8 +50,8 @@ public/
 
 All personal content lives in two files:
 
-- `src/data/siteConfig.js` — name, title, bio, services, process steps, social links
-- `src/data/projects.js` — project entries (title, description, stack, image, links)
+- `src/data/siteConfig.js`: name, title, bio, services, process steps, social links
+- `src/data/projects.js`: project entries (title, description, stack, image, links)
 
 To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, role, outcome, stack, and links from that entry.
 

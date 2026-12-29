@@ -10,6 +10,15 @@ function ArrowIcon({ className = 'h-4 w-4' }) {
   );
 }
 
+function ArrowRightIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
 function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -45,31 +54,27 @@ export default function ProjectGridCard({ project }) {
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs text-muted">{project.category}</p>
 
-        <h3 className="mt-2 text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
-          <Link
-            to={`/projects/${project.id}`}
-            className="rounded-sm transition-colors group-hover:text-primary-soft after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+        <div className="mt-2 flex items-start justify-between gap-3">
+          <h3 className="text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
+            <Link
+              to={`/projects/${project.id}`}
+              className="rounded-sm transition-colors group-hover:text-primary-soft after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <span
+            aria-hidden="true"
+            className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/70 transition duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white"
           >
-            {project.title}
-          </Link>
-        </h3>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </span>
+        </div>
 
         <p className="mt-2 text-xs font-medium text-primary-soft">{project.highlight}</p>
 
         <div className="mt-auto pt-5">
-          <ul
-            className="flex flex-wrap gap-1.5"
-            aria-label={`Technology stack for ${project.title}`}
-          >
-            {project.stack.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          <p className="text-xs leading-relaxed text-muted">{project.stack.join(' · ')}</p>
 
           <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-white/5 pt-4">
             {project.liveUrl && (
@@ -77,10 +82,10 @@ export default function ProjectGridCard({ project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex h-9 items-center gap-2 rounded-full bg-primary py-1 pl-4 pr-1 text-xs font-semibold text-white transition hover:bg-primary-dim"
+                className="group/btn inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] py-1 pl-4 pr-1 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
               >
                 Live demo
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-bg text-white transition duration-300 group-hover/btn:rotate-[-45deg]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition duration-300 group-hover/btn:rotate-[-45deg] group-hover/btn:bg-primary-dim">
                   <ArrowIcon className="h-3.5 w-3.5" />
                 </span>
               </a>
@@ -90,7 +95,7 @@ export default function ProjectGridCard({ project }) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/code inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+                className="group/code inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
               >
                 <GithubIcon className="h-4 w-4 shrink-0 text-white transition-transform duration-300 group-hover/code:-rotate-12" />
                 Code

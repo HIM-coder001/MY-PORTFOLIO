@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'Backend-focused full-stack developer',
   location: 'Eldoret, Kenya',
   heroDescription:
-    'I design relational data models, build REST APIs with Node.js and Express, and ship React frontends to match. I care most about the parts users never see — schemas, error handling, and server logic that stays predictable.',
+    'I design relational data models, build REST APIs with Node.js and Express, and ship React frontends to match. I care most about the parts users never see: schemas, error handling, and server logic that stays predictable.',
   availability: 'Open to junior roles & freelance',
   aboutIntro:
     'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',

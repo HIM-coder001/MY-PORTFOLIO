@@ -9,7 +9,7 @@ export const projects = [
       'A multi-school CBC platform connecting admins, teachers, parents, and students with learner records, assessments, report cards, fees, and timetables in one place.',
     highlight: 'CBC assessments & M-Pesa fees',
     outcome:
-      'Runs day-to-day school operations for admins, teachers, parents, and students — from attendance and CBC assessments to report cards, NEMIS exports, fees, and timetable publishing.',
+      'Runs day-to-day school operations for admins, teachers, parents, and students, covering attendance, CBC assessments, report cards, NEMIS exports, fees, and timetable publishing.',
     role: 'Full-stack build across the React client and a versioned Express API: multi-school data model with Prisma and MySQL, JWT role-based access for four roles, CBC assessments and report cards, M-Pesa fee payments, and a conflict-aware timetable generator.',
     stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'Prisma'],
     imageUrl: '/projects/edulink.webp',
@@ -20,7 +20,7 @@ export const projects = [
   {
     id: 'imagify',
     title: 'Imagify',
-    category: 'AI image generation',
+    category: 'AI image generator',
     type: 'Full-stack build',
     discipline: 'fullstack',
     description:
@@ -37,7 +37,7 @@ export const projects = [
   {
     id: 'expense-tracker',
     title: 'Expense Tracker',
-    category: 'Personal finance',
+    category: 'Personal finance tracker',
     type: 'Full-stack build',
     discipline: 'fullstack',
     description:
@@ -54,7 +54,7 @@ export const projects = [
   {
     id: 'movie-app',
     title: 'Movie Discovery App',
-    category: 'Entertainment',
+    category: 'Movie discovery',
     type: 'Frontend build',
     discipline: 'frontend',
     description:
@@ -71,7 +71,7 @@ export const projects = [
   {
     id: 'educity-university-website',
     title: 'Educity University Website',
-    category: 'Education website',
+    category: 'University website',
     type: 'Frontend build',
     discipline: 'frontend',
     description:

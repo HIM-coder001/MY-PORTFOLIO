@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
   usePageMeta(
     'Projects | Joseph Maina',
-    'Full-stack and frontend projects by Joseph Maina — React, Node.js, Express, and MongoDB builds with live demos and source code.'
+    'Full-stack and frontend projects by Joseph Maina, built with React, Node.js, Express, and MongoDB, with live demos and source code.'
   );
 
   return (
