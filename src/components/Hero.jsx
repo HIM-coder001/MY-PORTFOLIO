@@ -96,12 +96,14 @@ export default function Hero() {
               View work
               <ArrowIcon />
             </Link>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
-            >
-              Email me
-            </a>
+            {!siteConfig.resumeUrl && (
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
+              >
+                Email me
+              </a>
+            )}
           </div>
 
           <p className="mt-6 text-sm text-muted">
