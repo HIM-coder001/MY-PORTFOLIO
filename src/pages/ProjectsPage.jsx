@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
+import ProjectFeatureCard from '../components/ProjectFeatureCard.jsx';
 import ProjectGridCard from '../components/ProjectGridCard.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 
@@ -14,6 +15,8 @@ function BackIcon() {
 }
 
 export default function ProjectsPage() {
+  const [featured, ...rest] = projects;
+
   usePageMeta(
     'Projects | Joseph Maina',
     'Full-stack and frontend projects by Joseph Maina — React, Node.js, Express, and MongoDB builds with live demos and source code.'
@@ -41,10 +44,13 @@ export default function ProjectsPage() {
         </header>
 
         <h2 className="sr-only">Project list</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectGridCard key={project.id} project={project} />
-          ))}
+        <div className="mt-10">
+          <ProjectFeatureCard project={featured} />
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {rest.map((project) => (
+              <ProjectGridCard key={project.id} project={project} />
+            ))}
+          </div>
         </div>
 
         {/* Slim footer */}

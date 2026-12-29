@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
+import ProjectFeatureCard from './ProjectFeatureCard.jsx';
 import ProjectGridCard from './ProjectGridCard.jsx';
 
 function ArrowIcon() {
@@ -15,7 +16,7 @@ function ArrowIcon() {
 const FEATURED_COUNT = 3;
 
 export default function ProjectShowcase() {
-  const featured = projects.slice(0, FEATURED_COUNT);
+  const [featured, ...others] = projects.slice(0, FEATURED_COUNT);
 
   return (
     <section id="projects" className="animate-on-scroll section-pad border-t border-border-muted">
@@ -34,8 +35,9 @@ export default function ProjectShowcase() {
           </Link>
         </header>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((project) => (
+        <ProjectFeatureCard project={featured} />
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          {others.map((project) => (
             <ProjectGridCard key={project.id} project={project} />
           ))}
         </div>

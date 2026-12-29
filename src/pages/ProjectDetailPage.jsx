@@ -51,6 +51,11 @@ export default function ProjectDetailPage() {
   }
 
   const meta = disciplineMeta[project.discipline] ?? { label: 'Project', accent: 'fullstack' };
+  const projectIndex = projects.findIndex((item) => item.id === project.id);
+  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const stackPreview = `${project.stack.slice(0, 3).join(' · ')}${
+    project.stack.length > 3 ? ` +${project.stack.length - 3}` : ''
+  }`;
 
   return (
     <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
@@ -63,16 +68,25 @@ export default function ProjectDetailPage() {
           All projects
         </Link>
 
-        <header className="mt-8 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-            <span className={`disc-chip disc-${meta.accent}`}>{meta.label}</span>
-            <span>{project.category}</span>
-            <span aria-hidden="true">/</span>
-            <span>{project.type}</span>
-          </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <header className="mt-8">
+          <span className={`disc-chip disc-${meta.accent}`}>{meta.label}</span>
+          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             {project.title}
           </h1>
+          <dl className="mt-6 grid max-w-3xl gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3">
+            <div className="bg-bg-card px-4 py-3">
+              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Category</dt>
+              <dd className="mt-1 text-sm font-medium text-white">{project.category}</dd>
+            </div>
+            <div className="bg-bg-card px-4 py-3">
+              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Build</dt>
+              <dd className="mt-1 text-sm font-medium text-white">{project.type}</dd>
+            </div>
+            <div className="bg-bg-card px-4 py-3">
+              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Stack</dt>
+              <dd className="mt-1 text-sm font-medium text-white">{stackPreview}</dd>
+            </div>
+          </dl>
         </header>
 
         {project.imageUrl && (
@@ -188,12 +202,28 @@ export default function ProjectDetailPage() {
           </aside>
         </div>
 
-        <footer className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border-muted pt-8 sm:flex-row">
-          <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-white">
-            <BackIcon />
-            Back to all projects
-          </Link>
-          <p className="text-xs text-muted">
+        <footer className="mt-16 border-t border-border-muted pt-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-white">
+              <BackIcon />
+              Back to all projects
+            </Link>
+            <Link
+              to={`/projects/${nextProject.id}`}
+              className="group inline-flex items-center gap-3 self-start sm:self-auto"
+            >
+              <span className="flex flex-col sm:items-end">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Next project</span>
+                <span className="mt-0.5 text-base font-semibold text-white transition-colors group-hover:text-primary-soft">
+                  {nextProject.title}
+                </span>
+              </span>
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white transition group-hover:border-white/30 group-hover:bg-white/10">
+                <ArrowIcon />
+              </span>
+            </Link>
+          </div>
+          <p className="mt-8 text-xs text-muted">
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
         </footer>

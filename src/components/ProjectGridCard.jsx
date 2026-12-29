@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { disciplineMeta } from '../data/projects.js';
 
@@ -23,14 +22,7 @@ export default function ProjectGridCard({ project }) {
   const meta = disciplineMeta[project.discipline] ?? { label: 'Project', accent: 'fullstack' };
 
   return (
-    <motion.article
-      layout="position"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.35, ease: [0.2, 0.65, 0.3, 0.9] }}
-      className="project-grid-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card"
-    >
+    <article className="project-grid-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/[0.03]">
         {project.imageUrl ? (
           <img
@@ -38,11 +30,7 @@ export default function ProjectGridCard({ project }) {
             alt={`${project.title} screenshot`}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full ${
-              project.imageFit === 'contain'
-                ? 'object-contain'
-                : 'object-cover transition-transform duration-500 group-hover:scale-105'
-            }`}
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -55,16 +43,12 @@ export default function ProjectGridCard({ project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span>{project.category}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.type}</span>
-        </div>
+        <p className="text-xs text-muted">{project.category}</p>
 
         <h3 className="mt-2 text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
           <Link
             to={`/projects/${project.id}`}
-            className="rounded-sm after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
+            className="rounded-sm transition-colors group-hover:text-primary-soft after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-soft"
           >
             {project.title}
           </Link>
@@ -72,11 +56,7 @@ export default function ProjectGridCard({ project }) {
 
         <p className="mt-2 text-xs font-medium text-primary-soft">{project.highlight}</p>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/60">
-          {project.description}
-        </p>
-
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-5">
           <ul
             className="flex flex-wrap gap-1.5"
             aria-label={`Technology stack for ${project.title}`}
@@ -122,6 +102,6 @@ export default function ProjectGridCard({ project }) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
