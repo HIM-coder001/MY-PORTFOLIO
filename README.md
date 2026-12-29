@@ -53,7 +53,7 @@ All personal content lives in two files:
 - `src/data/siteConfig.js`: name, title, bio, services, process steps, social links
 - `src/data/projects.js`: project entries (title, description, stack, image, links)
 
-To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, role, outcome, stack, and links from that entry.
+To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, context, build bullets, outcome, stack, and links from that entry.
 
 ## Getting started
 

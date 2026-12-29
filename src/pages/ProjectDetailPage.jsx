@@ -133,19 +133,24 @@ export default function ProjectDetailPage() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div className="space-y-8">
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
-              <p className="section-label">Project overview</p>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">The project</h2>
+              <p className="section-label">Context</p>
+              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">Background</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                {project.description}
+                {project.context}
               </p>
             </section>
 
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
-              <p className="section-label">Contribution</p>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">My role &amp; implementation</h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                {project.role}
-              </p>
+              <p className="section-label">Build</p>
+              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">What I built</h2>
+              <ul className="mt-4 space-y-3">
+                {project.built.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-base">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-soft" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
