@@ -73,7 +73,7 @@ export const siteConfig = {
     },
   ],
   // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
-  photoUrl: '',
+  photoUrl: '/profile.jpg',
   // Set to '/resume.pdf' once the CV is in /public.
   resumeUrl: '',
   githubUrl: 'https://github.com/HIM-coder001',
