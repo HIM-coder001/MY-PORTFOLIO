@@ -8,8 +8,8 @@ import usePageMeta from '../hooks/usePageMeta.js';
 
 export default function HomePage() {
   usePageMeta(
-    'Joseph Maina | Full-Stack Software Developer',
-    'Joseph Maina — full-stack software developer in Eldoret, Kenya, building web apps with React, Node.js, APIs, and practical product features.'
+    'Joseph Maina | Backend-Focused Full-Stack Developer',
+    'Joseph Maina — backend-focused full-stack developer in Eldoret, Kenya, building web apps with Node.js, Express, Prisma, React, and M-Pesa integrations.'
   );
 
   return (

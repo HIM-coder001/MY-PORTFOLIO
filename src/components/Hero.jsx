@@ -1,8 +1,16 @@
+import { Link } from 'react-router-dom';
+import { projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
 import Avatar from './Avatar.jsx';
-import { scrollTo } from './Navbar.jsx';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
-import { Link } from 'react-router-dom';
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
 
 function DownloadIcon() {
   return (
@@ -48,104 +56,102 @@ function SocialIcon({ name }) {
   );
 }
 
+const recentProjects = projects.slice(0, 3);
+
 export default function Hero() {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-200, 200], [5, -5]);
-  const rotateY = useTransform(x, [-200, 200], [-5, 5]);
-
-  function handleMouseMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set(event.clientX - centerX);
-    y.set(event.clientY - centerY);
-  }
-
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
-
   return (
-    <section id="hero" className="relative -mt-24 flex min-h-svh items-center justify-center overflow-hidden px-4 pb-10 pt-24 sm:px-6 lg:px-8">
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        <div className="mb-5 w-32 sm:mb-6 sm:w-40" style={{ perspective: 1000 }}>
-          <motion.div
-            className="relative aspect-square overflow-hidden rounded-full border border-white/10 bg-white/5 shadow-2xl"
-            style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-          >
-            <Avatar />
-          </motion.div>
-        </div>
+    <section id="hero" className="relative -mt-24 flex min-h-svh items-center overflow-hidden px-4 pb-14 pt-24 sm:px-6 lg:px-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.8fr)] lg:gap-14">
+        <div>
+          <p className="section-label">Backend-focused full-stack developer</p>
+          <h1 className="mt-2 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {siteConfig.name}
+          </h1>
+          <p className="mt-4 text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
+            I build web apps <span className="text-primary-soft">from the database up.</span>
+          </p>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base lg:text-lg">
+            {siteConfig.heroDescription}
+          </p>
 
-        <h1 className="flex w-full flex-wrap items-baseline justify-center gap-x-2 text-center text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
-          <span className="text-white">I&apos;m {siteConfig.name}, a</span>{' '}
-          <span className="text-accent-fullstack">full-stack developer</span>
-        </h1>
-
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/75 sm:mt-5 sm:text-sm">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
-          </span>
-          Open to internships &amp; projects
-        </div>
-
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:mt-5 sm:text-lg">
-          {siteConfig.heroDescription}
-        </p>
-
-        <div className="mt-6 flex w-full flex-wrap items-center justify-center gap-2 sm:mt-8 sm:w-auto sm:gap-4">
-          {siteConfig.resumeUrl && (
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+            {siteConfig.resumeUrl && (
+              <a
+                href={siteConfig.resumeUrl}
+                download
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-primary-dim sm:h-[52px] sm:px-8"
+              >
+                <DownloadIcon />
+                Download CV
+              </a>
+            )}
+            <Link
+              to="/projects"
+              className={`inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white transition-all sm:h-[52px] sm:px-8 ${
+                siteConfig.resumeUrl
+                  ? 'border border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'
+                  : 'bg-primary hover:bg-primary-dim'
+              }`}
+            >
+              View work
+              <ArrowIcon />
+            </Link>
             <a
-              href={siteConfig.resumeUrl}
-              download
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-primary-dim sm:h-[52px] sm:px-8"
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
             >
-              <DownloadIcon />
-              Download CV
+              Email me
             </a>
-          )}
-          <Link
-            to="/projects"
-            className={`inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-white transition-all sm:h-[52px] sm:px-8 ${
-              siteConfig.resumeUrl
-                ? 'border border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'
-                : 'bg-primary hover:bg-primary-dim'
-            }`}
-          >
-            View work
-          </Link>
-          {!siteConfig.resumeUrl && (
-            <button
-              type="button"
-              onClick={() => scrollTo('contact')}
-              className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10 sm:h-[52px] sm:px-8"
-            >
-              Contact me
-            </button>
-          )}
+          </div>
+
+          <p className="mt-6 text-sm text-muted">
+            Recent work:{' '}
+            {recentProjects.map((project, index) => (
+              <span key={project.id}>
+                {index > 0 && <span className="mx-1.5 text-white/25">·</span>}
+                <Link
+                  to={`/projects/${project.id}`}
+                  className="text-white/80 underline decoration-white/20 underline-offset-4 transition hover:text-white hover:decoration-white/50"
+                >
+                  {project.title}
+                </Link>
+              </span>
+            ))}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/75 sm:text-sm">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+              </span>
+              {siteConfig.availability}
+            </span>
+            <div className="flex items-center gap-2" aria-label="Social links">
+              {siteConfig.socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                  aria-label={link.label}
+                  title={link.label}
+                  data-social={link.icon}
+                  className="social-link inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <SocialIcon name={link.icon} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-3" aria-label="Social links">
-          {siteConfig.socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              aria-label={link.label}
-              title={link.label}
-              data-social={link.icon}
-              className="social-link inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <SocialIcon name={link.icon} />
-            </a>
-          ))}
+        <div className="mx-auto w-full max-w-xs sm:max-w-sm lg:mx-0 lg:max-w-none">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-2xl">
+            <div className="aspect-square w-full">
+              <Avatar />
+            </div>
+          </div>
         </div>
       </div>
     </section>

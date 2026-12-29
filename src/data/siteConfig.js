@@ -1,11 +1,12 @@
 export const siteConfig = {
   name: 'Joseph Maina',
-  title: 'Software Developer',
+  title: 'Backend-focused full-stack developer',
   location: 'Eldoret, Kenya',
   heroDescription:
-    'I focus on backend architecture, databases, and APIs, and I build full-stack web applications from the ground up — connecting clean server logic with responsive user interfaces.',
+    'I design relational data models, build REST APIs with Node.js and Express, and ship React frontends to match. I care most about the parts users never see — schemas, error handling, and server logic that stays predictable.',
+  availability: 'Open to junior roles & freelance',
   aboutIntro:
-    'I’m a software engineer who loves figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing multi-table relational database schemas, engineering REST APIs, or wiring up third-party payment integrations like M-Pesa, I focus on building software that is predictable, secure, and easy to maintain. I treat backend development like building a solid engine: if the architecture, data models, and error handling are done right, everything on top runs effortlessly.',
+    'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',
   servicesIntro: "Let's build something useful, together",
   processIntro:
     'A simple, collaborative workflow that turns ideas into working software.',
