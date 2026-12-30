@@ -1,7 +1,7 @@
 export const skillGroups = [
   {
     title: 'Backend',
-    items: ['Node.js', 'Express', 'Prisma', 'MySQL', 'MongoDB'],
+    items: ['Node.js', 'Express', 'Prisma', 'MySQL', 'MongoDB', 'PostgreSQL', 'Redis', 'API Design'],
   },
   {
     title: 'Frontend',
@@ -9,6 +9,6 @@ export const skillGroups = [
   },
   {
     title: 'Languages & Tools',
-    items: ['JavaScript', 'TypeScript', 'Git'],
+    items: ['JavaScript', 'TypeScript', 'Python', 'Git', 'Docker', 'Postman'],
   },
 ];

@@ -1,6 +1,7 @@
 import {
   SiJavascript,
   SiTypescript,
+  SiPython,
   SiNodedotjs,
   SiExpress,
   SiReact,
@@ -8,10 +9,15 @@ import {
   SiPrisma,
   SiMysql,
   SiMongodb,
+  SiPostgresql,
+  SiRedis,
+  SiDocker,
+  SiPostman,
   SiHtml5,
   SiCss,
   SiGit,
 } from 'react-icons/si';
+import { TbApi } from 'react-icons/tb';
 
 const iconClass = 'h-6 w-6 shrink-0';
 
@@ -35,6 +41,18 @@ export default function SkillIcon({ skill }) {
       return <SiMysql className={iconClass} color="#4479A1" title="MySQL" />;
     case 'MongoDB':
       return <SiMongodb className={iconClass} color="#47A248" title="MongoDB" />;
+    case 'PostgreSQL':
+      return <SiPostgresql className={iconClass} color="#4169E1" title="PostgreSQL" />;
+    case 'Redis':
+      return <SiRedis className={iconClass} color="#DC382D" title="Redis" />;
+    case 'API Design':
+      return <TbApi className={iconClass} color="#8c80ff" title="API Design" />;
+    case 'Python':
+      return <SiPython className={iconClass} color="#3776AB" title="Python" />;
+    case 'Docker':
+      return <SiDocker className={iconClass} color="#2496ED" title="Docker" />;
+    case 'Postman':
+      return <SiPostman className={iconClass} color="#FF6C37" title="Postman" />;
     case 'HTML5':
       return <SiHtml5 className={iconClass} color="#E34F26" title="HTML5" />;
     case 'CSS3':
