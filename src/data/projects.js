@@ -77,7 +77,7 @@ export const projects = [
   },
   {
     id: 'movie-app',
-    title: 'Movie Discovery App',
+    title: 'Sinema',
     category: 'Movie discovery',
     type: 'Frontend build',
     discipline: 'frontend',
@@ -95,9 +95,9 @@ export const projects = [
     outcome:
       'Deployed on Vercel as a static build; browsing, filtering, sorting, searching, and trailer playback all run against the live TMDB API.',
     stack: ['React', 'Tailwind CSS', 'TMDB API'],
-    imageUrl: '/projects/movie-app.webp',
+    imageUrl: '/projects/sinema.webp',
     repoUrl: 'https://github.com/HIM-coder001/movie-application',
-    liveUrl: 'https://movie-application-xi-drab.vercel.app/',
+    liveUrl: 'https://cin3matic.vercel.app/',
   },
   {
     id: 'educity-university-website',
