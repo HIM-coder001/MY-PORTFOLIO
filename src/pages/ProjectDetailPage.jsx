@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { disciplineMeta, projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
 import usePageMeta from '../hooks/usePageMeta.js';
+import BrowserFrame from '../components/BrowserFrame.jsx';
+import DemoLogin from '../components/DemoLogin.jsx';
 
 function BackIcon() {
   return (
@@ -12,12 +14,47 @@ function BackIcon() {
   );
 }
 
-function ArrowIcon() {
+function ArrowIcon({ className = 'h-4 w-4' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
     </svg>
+  );
+}
+
+function ArrowDownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M12 5v14" />
+      <path d="m6 13 6 6 6-6" />
+    </svg>
+  );
+}
+
+function ArchitectureFlow({ steps }) {
+  return (
+    <ol className="mt-5 flex flex-col sm:flex-row sm:items-stretch">
+      {steps.map((step, index) => (
+        <li key={step.label} className="flex flex-col sm:flex-1 sm:flex-row sm:items-stretch">
+          <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <span className="font-mono text-[11px] text-muted">{String(index + 1).padStart(2, '0')}</span>
+            <p className="mt-1 text-sm font-semibold text-white sm:text-base">{step.label}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">{step.detail}</p>
+          </div>
+          {index < steps.length - 1 && (
+            <span className="flex items-center justify-center py-1.5 text-white/25 sm:px-2 sm:py-0">
+              <span className="sm:hidden">
+                <ArrowDownIcon />
+              </span>
+              <span className="hidden sm:block">
+                <ArrowIcon />
+              </span>
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -75,32 +112,35 @@ export default function ProjectDetailPage() {
           </h1>
           <dl className="mt-6 grid max-w-3xl gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3">
             <div className="bg-bg-card px-4 py-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Category</dt>
+              <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">Category</dt>
               <dd className="mt-1 text-sm font-medium text-white">{project.category}</dd>
             </div>
             <div className="bg-bg-card px-4 py-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Build</dt>
+              <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">Build</dt>
               <dd className="mt-1 text-sm font-medium text-white">{project.type}</dd>
             </div>
             <div className="bg-bg-card px-4 py-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Stack</dt>
+              <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">Stack</dt>
               <dd className="mt-1 text-sm font-medium text-white">{stackPreview}</dd>
             </div>
           </dl>
         </header>
 
         {project.imageUrl && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:mt-10">
+          <BrowserFrame
+            url={project.liveUrl}
+            className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-bg-card sm:mt-10"
+          >
             <img
               src={project.imageUrl}
               alt={`${project.title} screenshot`}
-              className={`w-full ${
+              className={`block w-full ${
                 project.imageFit === 'contain'
                   ? 'aspect-[16/10] object-contain'
                   : 'aspect-[16/9] object-cover object-top'
               }`}
             />
-          </div>
+          </BrowserFrame>
         )}
 
         {(project.liveUrl || project.repoUrl) && (
@@ -130,18 +170,30 @@ export default function ProjectDetailPage() {
           </div>
         )}
 
+        {project.demo && (
+          <DemoLogin demo={project.demo} liveUrl={project.liveUrl} title={project.title} />
+        )}
+
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div className="space-y-8">
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
-              <p className="section-label">Context</p>
+              <p className="section-label">01 / Context</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">Background</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                 {project.context}
               </p>
             </section>
 
+            {project.architecture?.length > 0 && (
+              <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
+                <p className="section-label">02 / Architecture</p>
+                <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">How it fits together</h2>
+                <ArchitectureFlow steps={project.architecture} />
+              </section>
+            )}
+
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
-              <p className="section-label">Build</p>
+              <p className="section-label">03 / Build</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">What I built</h2>
               <ul className="mt-4 space-y-3">
                 {project.built.map((item) => (
@@ -154,31 +206,25 @@ export default function ProjectDetailPage() {
             </section>
 
             <section className="rounded-2xl border border-white/10 bg-bg-card p-6 sm:p-8">
-              <p className="section-label">Result</p>
+              <p className="section-label">04 / Result</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">Outcome</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                 {project.outcome}
               </p>
+              {project.next && (
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary-soft">
+                    What I&rsquo;d do next
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-base">{project.next}</p>
+                </div>
+              )}
             </section>
           </div>
 
           <aside className="h-fit space-y-6 lg:sticky lg:top-28">
-            <section className="rounded-2xl border border-white/10 bg-bg-card p-6">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white">Technology</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/80"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
             <section className="hidden rounded-2xl border border-white/10 bg-bg-card p-6 lg:block">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-white">Explore</h2>
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary-soft">Explore</h2>
               <div className="mt-4 flex flex-col gap-3">
                 {project.liveUrl && (
                   <a
@@ -204,6 +250,43 @@ export default function ProjectDetailPage() {
                 )}
               </div>
             </section>
+
+            {project.proof?.length > 0 && (
+              <section className="rounded-2xl border border-white/10 bg-bg-card p-6">
+                <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary-soft">Proof</h2>
+                <ul className="mt-3 space-y-1">
+                  {project.proof.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-3 rounded-lg py-1.5 text-sm text-white/80 transition hover:text-white"
+                      >
+                        <span className="underline decoration-white/15 underline-offset-4 group-hover:decoration-white/40">
+                          {item.label}
+                        </span>
+                        <ArrowIcon className="h-3.5 w-3.5 shrink-0 -rotate-45 text-muted transition group-hover:text-primary-soft" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section className="rounded-2xl border border-white/10 bg-bg-card p-6">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary-soft">Technology</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.stack.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/80"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
           </aside>
         </div>
 
@@ -218,7 +301,7 @@ export default function ProjectDetailPage() {
               className="group inline-flex items-center gap-3 self-start sm:self-auto"
             >
               <span className="flex flex-col sm:items-end">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Next project</span>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">Next project</span>
                 <span className="mt-0.5 text-base font-semibold text-white transition-colors group-hover:text-primary-soft">
                   {nextProject.title}
                 </span>

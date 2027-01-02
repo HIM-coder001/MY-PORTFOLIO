@@ -9,10 +9,10 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 ## Sections
 
 - **Hero**: split layout with portrait, availability pill, CTAs, and recent work links
+- **Projects**: feature card plus grid with browser-framed screenshots, case-study pages, and live/code links
 - **About**: background, focus areas, and quick facts
-- **Projects**: feature card plus grid with screenshots, case-study pages, and live/code links
-- **Skills**: static grouped grid of tools and technologies
-- **How I work**: services offered and the 4-step workflow from discovery to launch
+- **Skills**: grouped grid of tools, ordered by where each one shows up in the code
+- **How I work**: three engineering principles drawn from the projects
 - **Contact**: email form via EmailJS and direct social links
 
 ## Tech stack
@@ -50,10 +50,10 @@ public/
 
 All personal content lives in two files:
 
-- `src/data/siteConfig.js`: name, title, bio, services, process steps, social links
-- `src/data/projects.js`: project entries (title, description, stack, image, links)
+- `src/data/siteConfig.js`: name, title, bio, engineering principles, social links
+- `src/data/projects.js`: project entries (title, description, stack, image, links, case-study fields)
 
-To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page uses the project description, context, build bullets, outcome, stack, and links from that entry.
+To add a project, drop a compressed screenshot (WebP, max ~1600px wide) in `public/projects/` and add an entry to `projects.js`. Its case-study page is built from that entry: description, context, architecture steps, build bullets, outcome, next step, proof links, optional demo account, stack, and links.
 
 ## Getting started
 
