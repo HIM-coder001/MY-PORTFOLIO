@@ -13,7 +13,7 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 - **About**: lead statement and bio beside a profile sheet (location, education, what I'm looking for, next up)
 - **Skills**: evidence matrix mapping each tool to the projects whose public stack uses it, plus quieter rows for also-used and working-knowledge tools
 - **How I work**: three engineering principles drawn from the projects
-- **Contact**: email form via EmailJS and direct social links
+- **Contact**: labeled email form via EmailJS beside a contact datasheet (email with copy button, location, availability, GitHub and LinkedIn)
 
 ## Tech stack
 
