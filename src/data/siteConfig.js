@@ -7,70 +7,29 @@ export const siteConfig = {
   availability: 'Open to junior roles & freelance',
   aboutIntro:
     'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',
-  servicesIntro: "Let's build something useful, together",
-  processIntro:
-    'A simple, collaborative workflow that turns ideas into working software.',
-  skillsIntro: 'Here are the tools I use to turn ideas into working software',
+  skillsIntro:
+    'Tools I reach for, grouped by where they show up in the work. The first two groups are backed by public code.',
   projectsIntro:
     'Selected builds that show how I turn messy workflows into usable, maintainable software.',
   contactIntro:
     'Have a project in mind or want to discuss potential opportunities? Feel free to reach out!',
-  services: [
+  principlesIntro:
+    'Three habits that shape how I build, visible across the projects above.',
+  principles: [
     {
-      title: 'Back-End Development',
+      title: 'Schema first',
       description:
-        'Stable APIs, scalable data layers, and secure systems built with Node.js, Express, and Prisma for production-ready services.',
-      icon: 'backend',
+        'I start with the data model: what a record is, who owns it, and what has to stay true. In Edu Link every row is scoped to a school; in Expense Tracker money is stored as integer minor units. Get the schema right and the API and UI follow from it.',
     },
     {
-      title: 'Front-End Development',
+      title: 'Tests on the risky paths',
       description:
-        'Fast, responsive UI built with React and Tailwind, polished experiences with modern patterns and accessible design.',
-      icon: 'frontend',
+        'Auth, payments, and anything that moves money get covered first. 148 server tests back Edu Link and 47 back Expense Tracker, spanning timetable rules, Excel imports, token rotation, and access control.',
     },
     {
-      title: 'Deployment & Maintenance',
+      title: 'Predictable errors',
       description:
-        'Reliable hosting, CI/CD workflows, and monitoring so your product stays stable after launch.',
-      icon: 'deployment',
-    },
-    {
-      title: 'Performance Optimization',
-      description:
-        'System audits, query tuning, and code-level improvements for faster, more reliable user experiences.',
-      icon: 'performance',
-    },
-    {
-      title: 'Data-driven Systems',
-      description:
-        'Practical database modeling and reporting workflows for school management, e-commerce, and business tooling.',
-      icon: 'analytics',
-    },
-  ],
-  processSteps: [
-    {
-      step: '01',
-      title: 'Discover',
-      description:
-        'We talk through the problem, who the users are, and what success looks like before writing a single line of code.',
-    },
-    {
-      step: '02',
-      title: 'Plan',
-      description:
-        'I map out the data model, pick the right stack, and sketch the key screens so there are no surprises mid-build.',
-    },
-    {
-      step: '03',
-      title: 'Build',
-      description:
-        'I write clean, tested code in focused sprints and share progress so you can give feedback early.',
-    },
-    {
-      step: '04',
-      title: 'Launch',
-      description:
-        'I deploy, run final checks, and stay available after go-live to handle anything that comes up.',
+        'Validate at the boundary, return one error shape, and set explicit limits: Zod on every input, ownership checks on every delete, tiered rate limits, and pagination capped at 100 rows.',
     },
   ],
   // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
@@ -80,7 +39,6 @@ export const siteConfig = {
   githubUrl: 'https://github.com/HIM-coder001',
   linkedinUrl: 'https://www.linkedin.com/in/joseph-maina-dev',
   email: 'josekamaemaina2005@gmail.com',
-  calUrl: 'https://cal.com/him-4j6zcd/30min',
   socialLinks: [
     { label: 'Email', href: 'mailto:josekamaemaina2005@gmail.com', icon: 'email' },
     { label: 'GitHub', href: 'https://github.com/HIM-coder001', icon: 'github' },

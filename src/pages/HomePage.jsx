@@ -16,8 +16,8 @@ export default function HomePage() {
     <>
       <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pt-24">
         <Hero />
-        <About />
         <ProjectShowcase />
+        <About />
         <Skills />
         <HowIWork />
       </main>

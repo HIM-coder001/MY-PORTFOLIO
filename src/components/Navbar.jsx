@@ -4,11 +4,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig.js';
 
 const navLinks = [
-  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
+
+const sectionOrder = ['hero', 'projects', 'about', 'skills', 'how-i-work', 'contact'];
 
 export function scrollTo(id) {
   const el = document.getElementById(id);
@@ -50,7 +52,7 @@ export default function Navbar() {
       return undefined;
     }
 
-    const sectionIds = ['hero', ...navLinks.map((l) => l.id)];
+    const sectionIds = sectionOrder;
 
     function updateActiveSection() {
       const threshold = window.innerHeight * 0.3;
