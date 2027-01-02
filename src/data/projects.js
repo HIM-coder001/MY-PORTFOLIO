@@ -48,6 +48,42 @@ export const projects = [
     liveUrl: 'https://edulink-tan.vercel.app/',
   },
   {
+    id: 'movie-app',
+    title: 'Sinema',
+    category: 'Movie discovery',
+    type: 'Frontend build',
+    discipline: 'frontend',
+    description:
+      'A React client over the TMDB API: trending titles, genre and sort filters, debounced search, and a trailer modal, all without page reloads.',
+    highlight: 'Debounced TMDB search & trailer modal',
+    metric: '500ms debounced search',
+    context:
+      'A frontend build around the TMDB API focused on one browsing loop: find a film, narrow it down, and watch the trailer without leaving the page. There is no backend; all state lives in React.',
+    architecture: [
+      { label: 'React UI', detail: 'Genre pills, sort dropdown, search mode, load more' },
+      { label: 'Request layer', detail: '500ms debounce; /discover for browsing, /search for queries' },
+      { label: 'TMDB API', detail: 'Movie details and videos fetched in parallel' },
+      { label: 'Trailer modal', detail: 'Official YouTube trailer first, backdrop fallback, Escape closes' },
+    ],
+    built: [
+      'One list, two endpoints: /discover/movie handles browsing with genre and sort parameters, while /search/movie handles text queries. A 500ms debounce keeps every keystroke from firing a request.',
+      'Search is its own mode: genre pills and the sort dropdown hide while results are shown, and any query change resets to page 1.',
+      'Load more appends the next page instead of replacing the list, capped at the 500-page limit TMDB allows. The trending strip pulls the top 5 movies of the week.',
+      'The detail modal fetches movie details and videos in parallel, picks an official YouTube trailer or teaser first, and falls back to a backdrop image when none exists. Escape closes it.',
+    ],
+    outcome:
+      'Deployed on Vercel as a static build; browsing, filtering, sorting, searching, and trailer playback all run against the live TMDB API.',
+    next: 'Sync filters, sort, and search to the URL so a view can be refreshed or shared as a link.',
+    proof: [
+      { label: 'Request logic (App.jsx)', href: 'https://github.com/HIM-coder001/movie-application/blob/main/movie-app/src/App.jsx' },
+      { label: 'Trailer modal source', href: 'https://github.com/HIM-coder001/movie-application/blob/main/movie-app/src/components/MovieModal.jsx' },
+    ],
+    stack: ['React', 'Tailwind CSS', 'TMDB API'],
+    imageUrl: '/projects/sinema.webp',
+    repoUrl: 'https://github.com/HIM-coder001/movie-application',
+    liveUrl: 'https://cin3matic.vercel.app/',
+  },
+  {
     id: 'imagify',
     title: 'Imagify',
     category: 'AI image generator',
@@ -120,42 +156,6 @@ export const projects = [
     imageUrl: '/projects/expense-tracker.webp',
     repoUrl: 'https://github.com/HIM-coder001/expense-tracker',
     liveUrl: 'https://expense-tracker-two-ochre-28.vercel.app/',
-  },
-  {
-    id: 'movie-app',
-    title: 'Sinema',
-    category: 'Movie discovery',
-    type: 'Frontend build',
-    discipline: 'frontend',
-    description:
-      'A React client over the TMDB API: trending titles, genre and sort filters, debounced search, and a trailer modal, all without page reloads.',
-    highlight: 'Debounced TMDB search & trailer modal',
-    metric: '500ms debounced search',
-    context:
-      'A frontend build around the TMDB API focused on one browsing loop: find a film, narrow it down, and watch the trailer without leaving the page. There is no backend; all state lives in React.',
-    architecture: [
-      { label: 'React UI', detail: 'Genre pills, sort dropdown, search mode, load more' },
-      { label: 'Request layer', detail: '500ms debounce; /discover for browsing, /search for queries' },
-      { label: 'TMDB API', detail: 'Movie details and videos fetched in parallel' },
-      { label: 'Trailer modal', detail: 'Official YouTube trailer first, backdrop fallback, Escape closes' },
-    ],
-    built: [
-      'One list, two endpoints: /discover/movie handles browsing with genre and sort parameters, while /search/movie handles text queries. A 500ms debounce keeps every keystroke from firing a request.',
-      'Search is its own mode: genre pills and the sort dropdown hide while results are shown, and any query change resets to page 1.',
-      'Load more appends the next page instead of replacing the list, capped at the 500-page limit TMDB allows. The trending strip pulls the top 5 movies of the week.',
-      'The detail modal fetches movie details and videos in parallel, picks an official YouTube trailer or teaser first, and falls back to a backdrop image when none exists. Escape closes it.',
-    ],
-    outcome:
-      'Deployed on Vercel as a static build; browsing, filtering, sorting, searching, and trailer playback all run against the live TMDB API.',
-    next: 'Sync filters, sort, and search to the URL so a view can be refreshed or shared as a link.',
-    proof: [
-      { label: 'Request logic (App.jsx)', href: 'https://github.com/HIM-coder001/movie-application/blob/main/movie-app/src/App.jsx' },
-      { label: 'Trailer modal source', href: 'https://github.com/HIM-coder001/movie-application/blob/main/movie-app/src/components/MovieModal.jsx' },
-    ],
-    stack: ['React', 'Tailwind CSS', 'TMDB API'],
-    imageUrl: '/projects/sinema.webp',
-    repoUrl: 'https://github.com/HIM-coder001/movie-application',
-    liveUrl: 'https://cin3matic.vercel.app/',
   },
   {
     id: 'educity-university-website',
