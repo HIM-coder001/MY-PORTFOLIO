@@ -14,11 +14,20 @@
   --color-accent-backend: #f5a524;
   --color-accent-fullstack: #e455c9;
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 
   section[id],
@@ -44,7 +53,7 @@
   }
 
   .section-label {
-    @apply text-sm font-medium text-primary-soft;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary-soft;
   }
 
   .section-title {
@@ -77,38 +86,8 @@
     @apply inline-flex items-center justify-center rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white transition hover:opacity-90;
   }
 
-  .schedule-call-pill {
-    @apply inline-flex w-fit cursor-pointer items-center justify-end gap-6 rounded-full border-0 bg-primary py-0.5 pl-[25px] pr-0.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-primary-dim active:translate-y-0;
-  }
-
-  .schedule-call-icon {
-    @apply flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-bg text-white transition duration-300;
-  }
-
-  .schedule-call-pill:hover .schedule-call-icon {
-    @apply rotate-[-45deg];
-  }
-
   .btn-outline {
     @apply inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-3 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5;
-  }
-
-  .social-link[data-social='linkedin']:is(:hover, :focus-visible) {
-    color: #0a66c2;
-    border-color: color-mix(in srgb, #0a66c2 55%, transparent);
-    background-color: color-mix(in srgb, #0a66c2 12%, transparent);
-  }
-
-  .social-link[data-social='github']:is(:hover, :focus-visible) {
-    color: #f0f6fc;
-    border-color: #30363d;
-    background-color: #181717;
-  }
-
-  .social-link[data-social='email']:is(:hover, :focus-visible) {
-    color: #ea4335;
-    border-color: color-mix(in srgb, #ea4335 55%, transparent);
-    background-color: color-mix(in srgb, #ea4335 12%, transparent);
   }
 
   .animate-on-scroll {

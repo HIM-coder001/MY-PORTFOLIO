@@ -34,7 +34,7 @@ export default function ProjectsPage() {
         </Link>
 
         <header className="mt-6 max-w-2xl">
-          <p className="section-label">Portfolio</p>
+          <p className="section-label">Portfolio / {projects.length} projects</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Projects
           </h1>

@@ -13,7 +13,7 @@ export default function About() {
     <section id="about" className="animate-on-scroll section-pad border-t border-border-muted">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
-          <p className="section-label">About</p>
+          <p className="section-label">02 / About</p>
           <h2 className="section-title">Backend-first, full&#8209;stack capable.</h2>
         </div>
 
@@ -26,7 +26,7 @@ export default function About() {
           <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3">
             {facts.map((fact) => (
               <div key={fact.label} className="bg-bg-card px-4 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">{fact.label}</dt>
+                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">{fact.label}</dt>
                 <dd className="mt-1 text-sm font-medium text-white">{fact.value}</dd>
               </div>
             ))}

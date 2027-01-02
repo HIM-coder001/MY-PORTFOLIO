@@ -67,7 +67,7 @@ export default function Hero() {
           <h1 className="mt-2 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
             {siteConfig.name}
           </h1>
-          <p className="mt-4 text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
+          <p className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
             I build web apps <span className="text-primary-soft">from the database up.</span>
           </p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base lg:text-lg">
@@ -123,10 +123,7 @@ export default function Hero() {
 
           <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/75 sm:text-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
-              </span>
+              <span className="h-2 w-2 rounded-full bg-primary-soft" aria-hidden="true" />
               {siteConfig.availability}
             </span>
             <div className="flex items-center gap-2" aria-label="Social links">
@@ -138,8 +135,7 @@ export default function Hero() {
                   rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   aria-label={link.label}
                   title={link.label}
-                  data-social={link.icon}
-                  className="social-link inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <SocialIcon name={link.icon} />
                 </a>

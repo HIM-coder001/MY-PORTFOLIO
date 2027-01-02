@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { disciplineMeta } from '../data/projects.js';
+import BrowserFrame from './BrowserFrame.jsx';
 
 function ArrowIcon({ className = 'h-4 w-4' }) {
   return (
@@ -32,24 +33,26 @@ export default function ProjectGridCard({ project }) {
 
   return (
     <article className="project-grid-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/[0.03]">
-        {project.imageUrl ? (
-          <img
-            src={project.imageUrl}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="text-sm text-white/25">No screenshot yet</span>
-          </div>
-        )}
-        <span className={`disc-chip disc-${meta.accent} absolute bottom-3 left-3`}>
-          {meta.label}
-        </span>
-      </div>
+      <BrowserFrame url={project.liveUrl} className="bg-white/[0.03]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          {project.imageUrl ? (
+            <img
+              src={project.imageUrl}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <span className="text-sm text-white/25">No screenshot yet</span>
+            </div>
+          )}
+          <span className={`disc-chip disc-${meta.accent} absolute bottom-3 left-3`}>
+            {meta.label}
+          </span>
+        </div>
+      </BrowserFrame>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs text-muted">{project.category}</p>

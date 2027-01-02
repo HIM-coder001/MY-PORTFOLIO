@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { disciplineMeta } from '../data/projects.js';
+import BrowserFrame from './BrowserFrame.jsx';
 
 function ArrowIcon({ className = 'h-4 w-4' }) {
   return (
@@ -32,23 +33,27 @@ export default function ProjectFeatureCard({ project }) {
 
   return (
     <article className="project-grid-card group relative grid overflow-hidden rounded-2xl border border-white/10 bg-bg-card lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/[0.03] lg:aspect-auto lg:min-h-[400px]">
-        {project.imageUrl ? (
-          <img
-            src={project.imageUrl}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="text-sm text-white/25">No screenshot yet</span>
+      <div className="flex flex-col bg-white/[0.03] lg:min-h-[400px]">
+        <BrowserFrame url={project.liveUrl} className="flex flex-1 flex-col">
+          <div className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:flex-1">
+            {project.imageUrl ? (
+              <img
+                src={project.imageUrl}
+                alt={`${project.title} screenshot`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <span className="text-sm text-white/25">No screenshot yet</span>
+              </div>
+            )}
+            <span className={`disc-chip disc-${meta.accent} absolute bottom-3 left-3`}>
+              {meta.label}
+            </span>
           </div>
-        )}
-        <span className={`disc-chip disc-${meta.accent} absolute bottom-3 left-3`}>
-          {meta.label}
-        </span>
+        </BrowserFrame>
       </div>
 
       <div className="flex flex-col p-6 sm:p-8">

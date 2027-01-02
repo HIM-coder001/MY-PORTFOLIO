@@ -154,6 +154,7 @@ export default function ContactFooter() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <div>
+            <p className="section-label">05 / Contact</p>
             <h2 className="section-title">Get In Touch</h2>
             <p className="section-subtitle">{siteConfig.contactIntro}</p>
 
@@ -236,8 +237,7 @@ export default function ContactFooter() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-social={link.icon}
-                    className="social-link btn-outline gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="btn-outline gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <SocialLinkIcon icon={link.icon} />
                     {link.label}

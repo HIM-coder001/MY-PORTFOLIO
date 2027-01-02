@@ -23,7 +23,7 @@ export default function ProjectShowcase() {
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 flex flex-col gap-4 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="section-label">Selected work</p>
+            <p className="section-label">01 / Selected work</p>
             <h2 className="section-title">Projects</h2>
             <p className="section-subtitle">{siteConfig.projectsIntro}</p>
           </div>
