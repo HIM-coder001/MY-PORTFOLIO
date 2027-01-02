@@ -8,9 +8,9 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 
 ## Sections
 
-- **Hero**: split layout with portrait, availability pill, CTAs, and recent work links
+- **Hero**: role and location kicker, CTAs, a proof strip linking the three most recent projects, social links, and a portrait plate with the availability caption
 - **Projects**: feature card plus grid with browser-framed screenshots, case-study pages, and live/code links
-- **About**: background, focus areas, and quick facts
+- **About**: lead statement and bio beside a profile sheet (location, education, what I'm looking for, next up)
 - **Skills**: grouped grid of tools, ordered by where each one shows up in the code
 - **How I work**: three engineering principles drawn from the projects
 - **Contact**: email form via EmailJS and direct social links

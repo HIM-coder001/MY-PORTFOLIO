@@ -6,7 +6,7 @@ export const siteConfig = {
     'I design relational data models, build REST APIs with Node.js and Express, and ship the React frontends that sit on top.',
   availability: 'Open to junior roles & freelance',
   aboutIntro:
-    'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the full stack and build clean, responsive frontends when a project needs them, but my real comfort zone is the backend.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',
+    'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the whole stack, from the data model and API to the interface, and I’m most at home on projects where all three have to line up.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',
   skillsIntro:
     'Tools I reach for, grouped by where they show up in the work. The first two groups are backed by public code.',
   projectsIntro:
