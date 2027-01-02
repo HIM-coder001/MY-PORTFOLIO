@@ -8,6 +8,7 @@ export const projects = [
     description:
       'A multi-school CBC platform for admin, teacher, parent, and student accounts, covering learner records, assessments, report cards, fees, and timetables.',
     highlight: 'CBC assessments & M-Pesa fees',
+    metric: '148 server tests',
     context:
       'CBC schools track attendance, assessments, report cards, NEMIS returns, and fee collection across separate spreadsheets and paper. Edu Link replaces that with one system where every school has an isolated workspace, its own subscription plan, and role-based logins for admins, teachers, students, and parents.',
     architecture: [
@@ -55,6 +56,7 @@ export const projects = [
     description:
       'A React and Express app that turns text prompts into images with Clipdrop, saves them to a personal gallery, and sells credit top-ups through M-Pesa STK push.',
     highlight: 'M-Pesa STK push payments',
+    metric: 'M-Pesa STK push loop',
     context:
       'A small paid-usage app: generate an image from a prompt, spend one credit, and top up with M-Pesa when the balance runs out. New accounts start with 100 free credits, so the whole loop works without any setup.',
     architecture: [
@@ -90,6 +92,7 @@ export const projects = [
     description:
       'A full-stack tracker for logging income and expenses, with monthly bar and donut charts and server-generated Excel exports.',
     highlight: 'Refresh token rotation & Excel exports',
+    metric: '47 Jest tests + Docker',
     context:
       'A personal finance dashboard built around a real auth and API layer rather than a demo. Money has to stay exact, sessions have to expire safely, and every record has to belong to the right user.',
     architecture: [
@@ -127,6 +130,7 @@ export const projects = [
     description:
       'A React client over the TMDB API: trending titles, genre and sort filters, debounced search, and a trailer modal, all without page reloads.',
     highlight: 'Debounced TMDB search & trailer modal',
+    metric: '500ms debounced search',
     context:
       'A frontend build around the TMDB API focused on one browsing loop: find a film, narrow it down, and watch the trailer without leaving the page. There is no backend; all state lives in React.',
     architecture: [
@@ -162,6 +166,7 @@ export const projects = [
     description:
       'A responsive React landing site for a university: programs, campus gallery, testimonials, a video popup, and an inquiry form wired to Web3Forms.',
     highlight: 'Campus gallery & live inquiry form',
+    metric: '10 components, no UI library',
     context:
       'A frontend practice piece: a full university marketing page built section by section without a UI framework or a backend. The goal was a clean responsive layout and a contact form that actually delivers.',
     architecture: [
