@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { siteConfig } from '../data/siteConfig.js';
 
 const navLinks = [
   { id: 'projects', label: 'Projects' },
@@ -156,17 +155,6 @@ export default function Navbar() {
               <span className="relative z-10">{link.label}</span>
             </Link>
           ))}
-
-          {siteConfig.resumeUrl && (
-            <a
-              href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative ml-1 hidden shrink-0 items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dim sm:inline-flex"
-            >
-              Resume
-            </a>
-          )}
         </div>
       </nav>
     </header>

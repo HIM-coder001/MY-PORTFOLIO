@@ -46,7 +46,7 @@ public/
 ## Photo and CV
 
 1. The portrait is `public/profile.jpg`, set via `photoUrl` in `src/data/siteConfig.js`. If the file is missing, the site shows a "JM" initials avatar.
-2. The CV is `public/resume.pdf`, exported from the Canva design. To update it, download the Canva design as PDF and overwrite `public/resume.pdf`. `cv/resume.html` is an earlier HTML-built CV kept for reference. `resumeUrl` in `src/data/siteConfig.js` points at `public/resume.pdf`; the hero "View CV" button and the nav Resume pill open it in a new tab, and clearing `resumeUrl` hides both.
+2. The CV is `public/resume.pdf`, exported from the Canva design. To update it, download the Canva design as PDF and overwrite `public/resume.pdf`. `cv/resume.html` is an earlier HTML-built CV kept for reference. `resumeUrl` in `src/data/siteConfig.js` points at `public/resume.pdf`; the hero "View CV" button opens it in a new tab, and clearing `resumeUrl` hides the button.
 
 ## Customization
 
