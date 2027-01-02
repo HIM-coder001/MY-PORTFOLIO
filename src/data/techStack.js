@@ -6,8 +6,8 @@ export const skillGroups = [
   },
   {
     title: 'Frontend & tools',
-    note: 'React in all five projects; Docker and Postman in the repos',
-    items: ['React', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Git', 'Docker', 'Postman'],
+    note: 'React in all five projects; GitHub, Docker and Postman in the repos',
+    items: ['React', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Git', 'GitHub', 'Docker', 'Postman'],
   },
   {
     title: 'Working knowledge',

@@ -16,6 +16,7 @@ import {
   SiHtml5,
   SiCss,
   SiGit,
+  SiGithub,
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
@@ -59,6 +60,8 @@ export default function SkillIcon({ skill }) {
       return <SiCss className={iconClass} color="#1572B6" title="CSS3" />;
     case 'Git':
       return <SiGit className={iconClass} color="#F05032" title="Git" />;
+    case 'GitHub':
+      return <SiGithub className={iconClass} color="#ffffff" title="GitHub" />;
     default:
       return (
         <span
