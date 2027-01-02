@@ -160,7 +160,8 @@ export default function Navbar() {
           {siteConfig.resumeUrl && (
             <a
               href={siteConfig.resumeUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="relative ml-1 hidden shrink-0 items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dim sm:inline-flex"
             >
               Resume

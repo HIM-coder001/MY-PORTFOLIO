@@ -34,13 +34,13 @@ export const siteConfig = {
   ],
   // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
   photoUrl: '/profile.jpg',
-  // Generated from cv/resume.html and printed to public/resume.pdf.
+  // Exported from the Canva design to public/resume.pdf.
   resumeUrl: '/resume.pdf',
   githubUrl: 'https://github.com/HIM-coder001',
   linkedinUrl: 'https://www.linkedin.com/in/joseph-maina-dev',
-  email: 'josekamaemaina2005@gmail.com',
+  email: 'josephkamaemaina@gmail.com',
   socialLinks: [
-    { label: 'Email', href: 'mailto:josekamaemaina2005@gmail.com', icon: 'email' },
+    { label: 'Email', href: 'mailto:josephkamaemaina@gmail.com', icon: 'email' },
     { label: 'GitHub', href: 'https://github.com/HIM-coder001', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joseph-maina-dev', icon: 'linkedin' },
   ],

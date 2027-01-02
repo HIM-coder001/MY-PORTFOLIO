@@ -12,7 +12,7 @@ function ArrowIcon({ className = 'h-4 w-4' }) {
   );
 }
 
-function DownloadIcon() {
+function ExternalIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -24,9 +24,9 @@ function DownloadIcon() {
       className="h-5 w-5"
       aria-hidden="true"
     >
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M12 15V3" />
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
     </svg>
   );
 }
@@ -82,11 +82,12 @@ export default function Hero() {
             {siteConfig.resumeUrl && (
               <a
                 href={siteConfig.resumeUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition hover:bg-primary-dim sm:h-[52px] sm:px-8"
               >
-                <DownloadIcon />
-                Download CV
+                <ExternalIcon />
+                View CV
               </a>
             )}
             <Link
