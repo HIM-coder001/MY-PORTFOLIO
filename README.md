@@ -27,7 +27,7 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 
 ```
 cv/
-  resume.html     # CV source template, printed to public/resume.pdf
+  resume.html     # earlier HTML-built CV, kept as an alternate version
 src/
   components/     # one file per section
   data/
@@ -38,7 +38,7 @@ src/
     usePageMeta.js # per-route title and meta description
 public/
   profile.jpg     # portrait photo
-  resume.pdf      # CV PDF, generated from cv/resume.html
+  resume.pdf      # CV PDF, exported from the Canva design
   og-image.png    # 1200x630 social share image
   projects/       # project screenshots (WebP)
 ```
@@ -46,7 +46,7 @@ public/
 ## Photo and CV
 
 1. The portrait is `public/profile.jpg`, set via `photoUrl` in `src/data/siteConfig.js`. If the file is missing, the site shows a "JM" initials avatar.
-2. The CV is `public/resume.pdf`, generated from `cv/resume.html`. Edit the HTML, print it to PDF at A4 size, and overwrite `public/resume.pdf`. `resumeUrl` in `src/data/siteConfig.js` points at it; clearing `resumeUrl` hides the hero "Download CV" button and the nav Resume pill.
+2. The CV is `public/resume.pdf`, exported from the Canva design. To update it, download the Canva design as PDF and overwrite `public/resume.pdf`. `cv/resume.html` is an earlier HTML-built CV kept for reference. `resumeUrl` in `src/data/siteConfig.js` points at `public/resume.pdf`; clearing `resumeUrl` hides the hero "Download CV" button and the nav Resume pill.
 
 ## Customization
 
