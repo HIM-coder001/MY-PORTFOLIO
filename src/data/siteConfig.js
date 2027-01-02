@@ -8,7 +8,7 @@ export const siteConfig = {
   aboutIntro:
     'I’m a recent graduate who likes figuring out how complex systems fit together under the hood. I work across the whole stack, from the data model and API to the interface, and I’m most at home on projects where all three have to line up.\n\nWhether I’m designing a multi-table relational schema, building a versioned REST API, or wiring up an M-Pesa integration, I aim for software that is predictable, secure, and easy to maintain. Get the data model and error handling right, and everything on top gets simpler to build.',
   skillsIntro:
-    'Tools I reach for, grouped by where they show up in the work. The first two groups are backed by public code.',
+    'A dot marks a tool that is part of that project’s public stack. Everything not in the grid is listed below it.',
   projectsIntro:
     'Selected builds that show how I turn messy workflows into usable, maintainable software.',
   contactIntro:

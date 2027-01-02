@@ -1,17 +1,24 @@
-export const skillGroups = [
+export const evidenceSkills = [
+  'React',
+  'Tailwind CSS',
+  'Node.js',
+  'Express',
+  'MongoDB',
+  'MySQL',
+  'Prisma',
+  'CSS3',
+];
+
+export const otherSkillGroups = [
   {
-    title: 'Backend',
-    note: 'Shipped in Edu Link, Imagify, and Expense Tracker',
-    items: ['Node.js', 'Express', 'Prisma', 'MySQL', 'MongoDB', 'API Design'],
-  },
-  {
-    title: 'Frontend & tools',
-    note: 'React in all five projects; GitHub, Docker and Postman in the repos',
-    items: ['React', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Git', 'GitHub', 'Docker', 'Postman'],
+    title: 'Also used',
+    note: 'Used across the projects and their repos, not tied to one stack line above.',
+    items: ['JavaScript', 'TypeScript', 'HTML5', 'API Design', 'Git', 'GitHub', 'Docker', 'Postman'],
   },
   {
     title: 'Working knowledge',
-    note: 'Coursework and side builds, not yet in a public project',
+    note: 'Coursework and side builds, not yet in a public project.',
     items: ['PostgreSQL', 'Redis', 'Python'],
+    quiet: true,
   },
 ];
