@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects.js';
 import { siteConfig } from '../data/siteConfig.js';
-import ProjectFeatureCard from '../components/ProjectFeatureCard.jsx';
-import ProjectGridCard from '../components/ProjectGridCard.jsx';
+import ContactFooter from '../components/ContactFooter.jsx';
+import ProjectIndexRow from '../components/ProjectIndexRow.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 
 function BackIcon() {
@@ -14,57 +14,62 @@ function BackIcon() {
   );
 }
 
-export default function ProjectsPage() {
-  const [featured, ...rest] = projects;
+const fullstackCount = projects.filter((project) => project.discipline === 'fullstack').length;
+const liveCount = projects.filter((project) => project.liveUrl).length;
+const repoCount = projects.filter((project) => project.repoUrl).length;
 
+const summary = [
+  { label: 'Scope', value: `${fullstackCount} full-stack, ${projects.length - fullstackCount} frontend builds` },
+  { label: 'Automated tests', value: '195 across Edu Link and Expense Tracker' },
+  { label: 'Shipped', value: `${liveCount} live demos, ${repoCount} repos` },
+];
+
+export default function ProjectsPage() {
   usePageMeta(
     'Projects | Joseph Maina',
     'Full-stack and frontend projects by Joseph Maina, built with React, Node.js, Express, and MongoDB, with live demos and source code.'
   );
 
   return (
-    <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-6xl">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-white"
-        >
-          <BackIcon />
-          Back to home
-        </Link>
+    <>
+      <main id="main-content" tabIndex={-1} className="w-full max-w-[1200px] px-5 pb-20 pt-28 sm:pt-32">
+        <div className="mx-auto max-w-6xl">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-white"
+          >
+            <BackIcon />
+            Back to home
+          </Link>
 
-        <header className="mt-6 max-w-2xl">
-          <p className="section-label">Portfolio / {projects.length} projects</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Projects
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-            {siteConfig.projectsIntro}
-          </p>
-        </header>
+          <header className="mt-6 max-w-2xl">
+            <p className="section-label">Portfolio / {projects.length} projects</p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              Projects
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              {siteConfig.projectsIntro}
+            </p>
+          </header>
 
-        <h2 className="sr-only">Project list</h2>
-        <div className="mt-10">
-          <ProjectFeatureCard project={featured} />
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {rest.map((project) => (
-              <ProjectGridCard key={project.id} project={project} />
+          <dl className="mt-10 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3">
+            {summary.map((item) => (
+              <div key={item.label} className="bg-bg-card px-4 py-3">
+                <dt className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">{item.label}</dt>
+                <dd className="mt-1 text-sm font-medium text-white">{item.value}</dd>
+              </div>
             ))}
-          </div>
-        </div>
+          </dl>
 
-        {/* Slim footer */}
-        <footer className="mt-20 flex flex-col items-center gap-4 border-t border-border-muted pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. Built with React &amp; Tailwind CSS.
-          </p>
-          <div className="flex flex-wrap items-center gap-4 text-sm">
-            <a href={`mailto:${siteConfig.email}`} className="text-muted transition hover:text-white">Email</a>
-            <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted transition hover:text-white">GitHub</a>
-            <a href={siteConfig.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted transition hover:text-white">LinkedIn</a>
-          </div>
-        </footer>
-      </div>
-    </main>
+          <h2 className="sr-only">Project list</h2>
+          <ol className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-bg-card">
+            {projects.map((project, index) => (
+              <ProjectIndexRow key={project.id} project={project} index={index} />
+            ))}
+          </ol>
+        </div>
+      </main>
+      <ContactFooter />
+    </>
   );
 }
