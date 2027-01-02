@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joseph Maina - Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --indigo: #3b29ff;
+    --indigo-deep: #2b1cd8;
+    --ink: #131318;
+    --body: #34343e;
+    --muted: #66666f;
+    --hairline: #e4e3ef;
+    --tint: #f2f1ff;
+    --tint-border: #d8d5ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  @page { size: A4; margin: 11mm 12mm; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--body);
+    background: #e9e8f0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a { color: var(--indigo-deep); text-decoration: none; }
+
+  .sheet {
+    width: 210mm;
+    margin: 24px auto;
+    padding: 11mm 12mm;
+    background: #fff;
+    box-shadow: 0 14px 44px rgba(10, 10, 25, 0.16);
+  }
+
+  @media print {
+    body { background: #fff; }
+    .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 10px;
+  }
+
+  .head h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 30px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .head .role {
+    margin: 6px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--indigo);
+  }
+
+  .head .contact {
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+    font-size: 11.5px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .rule {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--indigo) 0 72px, var(--ink) 72px);
+  }
+
+  .sec { margin-top: 15px; }
+
+  .sec h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--hairline);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--indigo);
+  }
+
+  .sec h2::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--indigo);
+    flex: none;
+  }
+
+  .summary { margin: 0; }
+
+  .skills { margin: 0; display: grid; gap: 5px; }
+
+  .skills .row {
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .skills dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .skills dd { margin: 0; }
+
+  .chip {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 1px 8px;
+    border: 1px solid var(--tint-border);
+    border-radius: 999px;
+    background: var(--tint);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--indigo-deep);
+  }
+
+  .proj { margin-top: 11px; break-inside: avoid; }
+  .proj:first-of-type { margin-top: 0; }
+  .entry { break-inside: avoid; }
+
+  .proj-head, .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .proj h3, .entry h3 {
+    margin: 0;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .links {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .links a { border-bottom: 1px solid var(--tint-border); }
+
+  .proj .meta { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
+
+  .proj .meta .stack {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--indigo-deep);
+  }
+
+  .proj ul {
+    margin: 5px 0 0;
+    padding: 0 0 0 14px;
+    display: grid;
+    gap: 3px;
+  }
+
+  .proj li { padding-left: 2px; }
+
+  .proj li::marker { color: var(--indigo); }
+
+  .entry { margin-top: 10px; }
+  .entry:first-of-type { margin-top: 0; }
+  .entry .org { margin: 1px 0 0; font-size: 12px; }
+
+  .lang { font-weight: 500; color: var(--ink); }
+
+  .referee { margin: 0; }
+  .referee strong { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div>
+      <h1>Joseph Maina</h1>
+      <p class="role">Full-stack developer</p>
+    </div>
+    <ul class="contact">
+      <li>Eldoret, Kenya</li>
+      <li><a href="tel:+254768232443">+254 768 232 443</a></li>
+      <li><a href="mailto:josekamaemaina2005@gmail.com">josekamaemaina2005@gmail.com</a></li>
+      <li><a href="https://github.com/HIM-coder001">github.com/HIM-coder001</a></li>
+      <li><a href="https://www.linkedin.com/in/joseph-maina-dev">linkedin.com/in/joseph-maina-dev</a></li>
+      <li><a href="https://josephmaina-portfolio.vercel.app/">josephmaina-portfolio.vercel.app</a></li>
+    </ul>
+  </header>
+  <div class="rule"></div>
+
+  <section class="sec">
+    <h2>Summary</h2>
+    <p class="summary">Recent Software Engineering graduate (BSc, Kisii University, 2026) who builds web apps end to end: relational data models, REST APIs with Node.js and Express, and the React and Tailwind interfaces on top. Five shipped projects with live demos, including a multi-school CBC management platform backed by 148 server tests and M-Pesa payment integrations. Open to junior full-stack roles and freelance work.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div class="row">
+        <dt>Frontend</dt>
+        <dd>
+          <span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+        </dd>
+      </div>
+      <div class="row">
+        <dt>Backend</dt>
+        <dd>
+          <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">REST APIs</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">JWT auth</span><span class="chip">M-Pesa Daraja</span>
+        </dd>
+      </div>
+      <div class="row">
+        <dt>Tools</dt>
+        <dd>
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Postman</span><span class="chip">Vite</span>
+        </dd>
+      </div>
+      <div class="row">
+        <dt>Working knowledge</dt>
+        <dd>
+          <span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Python</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h2>Projects</h2>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h3>Edu Link</h3>
+        <p class="links"><a href="https://edulink-tan.vercel.app/">edulink-tan.vercel.app</a> &middot; <a href="https://github.com/HIM-coder001/CBC-BASED-SCHOOL-MANAGEMENT-SYSTEM">Code</a></p>
+      </div>
+      <p class="meta">School management system &middot; <span class="stack">React, Tailwind CSS, Node.js, Express, MySQL, Prisma</span></p>
+      <ul>
+        <li>Multi-tenant CBC platform for admins, teachers, parents, and students: learner records, assessments, report cards, fee payments, and timetables. A 57-model Prisma schema on MySQL scopes every row to a school, with subscription plans that gate features per school.</li>
+        <li>Auth for four account types: JWT access tokens and hashed refresh tokens in HttpOnly cookies that rotate on every refresh and revoke all sessions on reuse, plus a platform admin layer above school accounts.</li>
+        <li>M-Pesa fee payments via Daraja STK push with HMAC-SHA256 callback verification, PDFKit report cards and receipts, Excel imports, NEMIS exports, and a v1 REST API of 200+ route handlers documented with a Postman collection.</li>
+        <li>Constraint-based timetable generator run as a background job (teacher qualifications, availability, period limits, clash checks) with draft editing, version compare, and CSV export. 148 server tests across 15 files, run in CI on every push.</li>
+      </ul>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h3>Sinema</h3>
+        <p class="links"><a href="https://cin3matic.vercel.app/">cin3matic.vercel.app</a> &middot; <a href="https://github.com/HIM-coder001/movie-application">Code</a></p>
+      </div>
+      <p class="meta">Movie discovery client &middot; <span class="stack">React, Tailwind CSS, TMDB API</span></p>
+      <ul>
+        <li>React client over the TMDB API: trending titles, genre and sort filters, 500ms debounced search, and a trailer modal, all without page reloads.</li>
+        <li>Browsing and search split across /discover/movie and /search/movie; Load more appends pages up to the 500-page limit; movie details and videos fetch in parallel, with an official YouTube trailer first and a backdrop fallback.</li>
+      </ul>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h3>Imagify</h3>
+        <p class="links"><a href="https://imgfy.vercel.app/">imgfy.vercel.app</a> &middot; <a href="https://github.com/HIM-coder001/IMAGIFY">Code</a></p>
+      </div>
+      <p class="meta">AI image generator &middot; <span class="stack">React, Tailwind CSS, Node.js, Express, MongoDB</span></p>
+      <ul>
+        <li>Prompt-to-image app: the Express API forwards prompts to Clipdrop with the key kept server-side, saves images and prompts to a per-user MongoDB gallery, and spends one credit per image (100 free credits on sign-up).</li>
+        <li>M-Pesa top-ups through Daraja STK push: the server builds the password and timestamp, sends the push, and credits the buyer by account reference on callback. Credit packs at KES 100, KES 400, and KES 3000.</li>
+      </ul>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h3>Expense Tracker</h3>
+        <p class="links"><a href="https://expense-tracker-two-ochre-28.vercel.app/">expense-tracker-two-ochre-28.vercel.app</a> &middot; <a href="https://github.com/HIM-coder001/expense-tracker">Code</a></p>
+      </div>
+      <p class="meta">Personal finance tracker &middot; <span class="stack">React, Tailwind CSS, Node.js, Express, MongoDB</span></p>
+      <ul>
+        <li>Finance dashboard on an Express 5 API: 15-minute access tokens with hashed, rotating refresh tokens that revoke all sessions on reuse; money stored as integer minor units; Zod validation, tiered rate limits, and cursor pagination capped at 100 rows.</li>
+        <li>MongoDB aggregation pipelines back the totals and 60-day category charts; streamed ExcelJS exports; Nodemailer password resets; 47 Jest and Supertest tests; Docker Compose setup for backend, frontend, and MongoDB.</li>
+      </ul>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <h3>Educity University Website</h3>
+        <p class="links"><a href="https://educity-university-website.vercel.app/">educity-university-website.vercel.app</a> &middot; <a href="https://github.com/HIM-coder001/EDUCITY--University-Website">Code</a></p>
+      </div>
+      <p class="meta">University landing site &middot; <span class="stack">React, CSS3</span></p>
+      <ul>
+        <li>Responsive React site built from 10 components with no UI library: in-page navigation with react-scroll, a popup video player, and an inquiry form posting to Web3Forms with sending, success, and failure states.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="sec">
+    <h2>Experience</h2>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>ICT Attachment, ICT Department</h3>
+        <span class="when">May 2025 - August 2025</span>
+      </div>
+      <p class="org">KMTC Kapenguria Campus</p>
+    </article>
+  </section>
+
+  <section class="sec">
+    <h2>Education</h2>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>BSc Software Engineering</h3>
+        <span class="when">Graduated 17 December 2026</span>
+      </div>
+      <p class="org">Kisii University</p>
+    </article>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Kenya Certificate of Secondary Education (KCSE), Grade B+</h3>
+      </div>
+      <p class="org">Paul Boit Boys High School</p>
+    </article>
+  </section>
+
+  <section class="sec">
+    <h2>Languages</h2>
+    <p class="summary"><span class="lang">English</span> &middot; <span class="lang">Kiswahili</span></p>
+  </section>
+
+  <section class="sec">
+    <h2>Referee</h2>
+    <p class="referee"><strong>Mr Benson Gateri</strong>, ICT HOD &middot; <a href="tel:+254722733187">+254 722 733 187</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -34,8 +34,8 @@ export const siteConfig = {
   ],
   // Set to a file in /public (e.g. '/profile.jpg') once the photo is ready.
   photoUrl: '/profile.jpg',
-  // Set to '/resume.pdf' once the CV is in /public.
-  resumeUrl: '',
+  // Generated from cv/resume.html and printed to public/resume.pdf.
+  resumeUrl: '/resume.pdf',
   githubUrl: 'https://github.com/HIM-coder001',
   linkedinUrl: 'https://www.linkedin.com/in/joseph-maina-dev',
   email: 'josekamaemaina2005@gmail.com',

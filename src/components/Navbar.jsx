@@ -161,7 +161,7 @@ export default function Navbar() {
             <a
               href={siteConfig.resumeUrl}
               download
-              className="relative ml-1 inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-dim sm:px-4 sm:py-2.5 sm:text-sm"
+              className="relative ml-1 hidden shrink-0 items-center justify-center rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dim sm:inline-flex"
             >
               Resume
             </a>

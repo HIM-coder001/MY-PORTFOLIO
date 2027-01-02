@@ -26,6 +26,8 @@ Live at: [josephmaina-portfolio.vercel.app](https://josephmaina-portfolio.vercel
 ## Project structure
 
 ```
+cv/
+  resume.html     # CV source template, printed to public/resume.pdf
 src/
   components/     # one file per section
   data/
@@ -35,16 +37,16 @@ src/
   hooks/
     usePageMeta.js # per-route title and meta description
 public/
-  profile.jpg     # add your portrait here (see below)
-  resume.pdf      # add your CV here (see below)
+  profile.jpg     # portrait photo
+  resume.pdf      # CV PDF, generated from cv/resume.html
   og-image.png    # 1200x630 social share image
   projects/       # project screenshots (WebP)
 ```
 
-## Adding your photo and CV
+## Photo and CV
 
-1. Put your portrait at `public/profile.jpg` and set `photoUrl: '/profile.jpg'` in `src/data/siteConfig.js`. Until then, the site shows a "JM" initials avatar.
-2. Put your CV at `public/resume.pdf` and set `resumeUrl: '/resume.pdf'` in `src/data/siteConfig.js`. The hero "Download CV" button only appears when `resumeUrl` is set.
+1. The portrait is `public/profile.jpg`, set via `photoUrl` in `src/data/siteConfig.js`. If the file is missing, the site shows a "JM" initials avatar.
+2. The CV is `public/resume.pdf`, generated from `cv/resume.html`. Edit the HTML, print it to PDF at A4 size, and overwrite `public/resume.pdf`. `resumeUrl` in `src/data/siteConfig.js` points at it; clearing `resumeUrl` hides the hero "Download CV" button and the nav Resume pill.
 
 ## Customization
 
